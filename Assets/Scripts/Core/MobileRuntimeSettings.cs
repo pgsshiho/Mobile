@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 /// <summary>
@@ -11,11 +12,13 @@ public static class MobileRuntimeSettings
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Apply()
     {
-#if UNITY_ANDROID || UNITY_IOS
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = TargetFrameRate;
-        Application.backgroundLoadingPriority = ThreadPriority.Low;
         Screen.sleepTimeout = SleepTimeout.NeverSleep;
+        DOTween.SetTweensCapacity(200, 50);
+
+#if UNITY_ANDROID || UNITY_IOS
+        Application.backgroundLoadingPriority = ThreadPriority.Low;
 #endif
     }
 }

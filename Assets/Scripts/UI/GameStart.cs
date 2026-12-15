@@ -19,6 +19,7 @@ public class GameStart : MonoBehaviour
 
             OpenUI.SetActive(true);
             OpenText.gameObject.SetActive(false);
+            enabled = false;
         }
     }
 }

@@ -20,8 +20,7 @@ public static class PartySettingUIBootstrap
 
     private static void RegisterCurrentScene()
     {
-        GameObject buttonObject = FindSceneObject(ButtonName);
-        GameObject panelObject = FindSceneObject(PanelName);
+        FindSceneObjects(out GameObject buttonObject, out GameObject panelObject);
         if (buttonObject == null || panelObject == null)
             return;
 
@@ -37,15 +36,45 @@ public static class PartySettingUIBootstrap
         hook.Initialize(panelObject);
     }
 
-    private static GameObject FindSceneObject(string objectName)
+    private static void FindSceneObjects(out GameObject buttonObject, out GameObject panelObject)
     {
-        foreach (GameObject candidate in Resources.FindObjectsOfTypeAll<GameObject>())
-        {
-            if (candidate.name == objectName && candidate.scene.IsValid() && candidate.scene.isLoaded)
-                return candidate;
-        }
+        buttonObject = null;
+        panelObject = null;
 
-        return null;
+        Scene activeScene = SceneManager.GetActiveScene();
+        if (!activeScene.IsValid() || !activeScene.isLoaded)
+            return;
+
+        GameObject[] roots = activeScene.GetRootGameObjects();
+        for (int i = 0; i < roots.Length; i++)
+        {
+            FindInHierarchy(roots[i].transform, ref buttonObject, ref panelObject);
+            if (buttonObject != null && panelObject != null)
+                return;
+        }
+    }
+
+    private static void FindInHierarchy(Transform current, ref GameObject buttonObject, ref GameObject panelObject)
+    {
+        if (current == null)
+            return;
+
+        string goName = current.name;
+        if (buttonObject == null && goName == ButtonName)
+            buttonObject = current.gameObject;
+        else if (panelObject == null && goName == PanelName)
+            panelObject = current.gameObject;
+
+        if (buttonObject != null && panelObject != null)
+            return;
+
+        int childCount = current.childCount;
+        for (int i = 0; i < childCount; i++)
+        {
+            FindInHierarchy(current.GetChild(i), ref buttonObject, ref panelObject);
+            if (buttonObject != null && panelObject != null)
+                return;
+        }
     }
 }
 

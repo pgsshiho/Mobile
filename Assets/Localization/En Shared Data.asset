@@ -425,6 +425,86 @@ MonoBehaviour:
     m_Key: Targetings
     m_Metadata:
       m_Items: []
+  - m_Id: 63500000000000001
+    m_Key: StoryPrompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000002
+    m_Key: StoryWatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000003
+    m_Key: StorySkip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77154865583194112
+    m_Key: Year
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77155002212646912
+    m_Key: Alien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77155163378778112
+    m_Key: WeaponeStory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77155342047739904
+    m_Key: Alive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000004
+    m_Key: DifficultySelectTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000005
+    m_Key: DifficultyApocalypse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000006
+    m_Key: DifficultyPostApocalypse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000007
+    m_Key: DifficultyExtremeApocalypse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000008
+    m_Key: DifficultyApocalypseDesc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000009
+    m_Key: DifficultyPostApocalypseDesc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000010
+    m_Key: DifficultyExtremeApocalypseDesc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000011
+    m_Key: NewGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000012
+    m_Key: ChapterPrefix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000013
+    m_Key: Invincible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000014
+    m_Key: StarterSelectTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000015
+    m_Key: StarterApolloName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000016
+    m_Key: StarterGuardianName
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

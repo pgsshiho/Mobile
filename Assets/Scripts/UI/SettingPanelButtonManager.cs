@@ -9,6 +9,11 @@ public class SettingPanelButtonManager : MonoBehaviour
     public GameObject LeftButton;
     public GameObject QuitPanel;
     public TextMeshProUGUI QuitText;
+    private void Awake()
+    {
+        instance = this;
+    }
+
     private void OnEnable()
     {
         ButtonSetting();
@@ -25,33 +30,36 @@ public class SettingPanelButtonManager : MonoBehaviour
 
     public void ButtonSetting()
     {
-        if(SceneManager.GetActiveScene().name == "Mainmenu")
+        bool isMainmenu = SceneManager.GetActiveScene().name == "Mainmenu";
+        if (MainmenuButton != null)
+            MainmenuButton.SetActive(!isMainmenu);
+
+        if (LeftButton != null)
         {
-            MainmenuButton.SetActive(false);
-            LeftButton.transform.localPosition = new Vector3(0, LeftButton.transform.localPosition.y, LeftButton.transform.localPosition.z);
-        }
-        else
-        {
-            MainmenuButton.SetActive(true);
-            LeftButton.transform.localPosition = new Vector3(300, LeftButton.transform.localPosition.y, LeftButton.transform.localPosition.z);
+            Vector3 pos = LeftButton.transform.localPosition;
+            LeftButton.transform.localPosition = new Vector3(isMainmenu ? 0f : 300f, pos.y, pos.z);
         }
     }
     public void GoMainmeni()
     {
+        Save.instance?.SaveGame();
         SceneChanger.BG("Mainmenu");
     }
     public void GameQuitAsk()
     {
-        QuitPanel.SetActive(true);
-        QuitText.text = LocalizationManager.GetLocalizedString("QuitAsk");
+        if (QuitPanel != null)
+            QuitPanel.SetActive(true);
+        if (QuitText != null)
+            QuitText.text = LocalizationManager.GetLocalizedString("QuitAsk");
     }
     public void GameQuit()
     {
-        Save.instance.SaveGame();
+        Save.instance?.SaveGame();
         Application.Quit();
     }
     public void Cancel()
     {
-        QuitPanel.SetActive(false);
+        if (QuitPanel != null)
+            QuitPanel.SetActive(false);
     }
 }

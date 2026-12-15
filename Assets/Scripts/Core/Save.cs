@@ -67,6 +67,9 @@ public class SaveData
     public int currentChapter = 1;        // 현재 진행 챕터
     public int currentZoneIndex = 0;      // 현재 챕터 내 진행 중인 Zone 인덱스
     public bool hasActiveRun = false;     // 현재 진행 중인 런 세이브가 존재하는가 (이어하기 가능 여부)
+    public int difficulty = (int)GameDifficulty.PostApocalypse;
+    public bool hasSelectedStarterBonus = false;
+    public List<string> watchedStoryIds = new List<string>();
 }
 
 /// <summary>한 슬롯의 목록 표시용 정보입니다. 실제 게임 진행은 slot_N.json에만 저장합니다.</summary>
@@ -78,6 +81,7 @@ public class SaveSlotMetadata
     public int chapter = 1;
     public string sceneName = "Forest";
     public bool hasActiveRun;
+    public int difficulty = (int)GameDifficulty.PostApocalypse;
 }
 
 /// <summary>
@@ -112,6 +116,21 @@ public class Save : MonoBehaviour
     public static int activeSlot = -1;
     private float autosaveTimer;
     private const float AutosaveIntervalSeconds = 30f;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void PreloadLocalizationBeforeSceneLoad()
+    {
+        var initOp = LocalizationSettings.InitializationOperation;
+        if (!initOp.IsDone)
+            initOp.WaitForCompletion();
+
+        EnsureGlobalDataLoaded();
+        ApplyLanguage(globalData.language);
+
+        var tableOp = LocalizationSettings.StringDatabase.GetTableAsync("En");
+        if (!tableOp.IsDone)
+            tableOp.WaitForCompletion();
+    }
 
     private void Awake()
     {
@@ -258,6 +277,10 @@ public class Save : MonoBehaviour
                 globalData.bgmVolume = legacy.bgmVolume;
                 globalData.sfxVolume = legacy.sfxVolume;
             }
+            else
+            {
+                globalData.language = GetCurrentLanguageIndexStatic();
+            }
         }
 
         RefreshAllSlotMetadata();
@@ -373,7 +396,8 @@ public class Save : MonoBehaviour
             hasActiveRun = false,
             chapter = 1,
             sceneName = "Forest",
-            lastSavedUtcTicks = 0
+            lastSavedUtcTicks = 0,
+            difficulty = (int)GameDifficulty.PostApocalypse
         };
         CommitGlobalSave();
         PlayerPrefs.Save();
@@ -451,14 +475,15 @@ public class Save : MonoBehaviour
         if (globalData == null || slotIndex < 0 || slotIndex >= SaveSlotCount) return;
         EnsureGlobalSlotCapacity(globalData);
         globalData.slots[slotIndex] = (data == null || !data.hasActiveRun)
-            ? new SaveSlotMetadata { exists = false, hasActiveRun = false, chapter = 1, sceneName = "Forest", lastSavedUtcTicks = 0 }
+            ? new SaveSlotMetadata { exists = false, hasActiveRun = false, chapter = 1, sceneName = "Forest", lastSavedUtcTicks = 0, difficulty = (int)GameDifficulty.PostApocalypse }
             : new SaveSlotMetadata
             {
                 exists = true,
                 lastSavedUtcTicks = data.lastSavedUtcTicks,
                 chapter = data.currentChapter,
                 sceneName = data.savedScene,
-                hasActiveRun = data.hasActiveRun
+                hasActiveRun = data.hasActiveRun,
+                difficulty = Mathf.Clamp(data.difficulty, (int)GameDifficulty.Apocalypse, (int)GameDifficulty.ExtremeApocalypse)
             };
     }
 
@@ -600,13 +625,36 @@ public class Save : MonoBehaviour
         return data != null && data.hasActiveRun;
     }
 
-    public static void StartNewRun(int chapter)
+    public static GameDifficulty GetCurrentDifficulty()
+    {
+        SaveData data = GetSaveData();
+        if (data == null)
+            return GameDifficulty.PostApocalypse;
+
+        return (GameDifficulty)Mathf.Clamp(
+            data.difficulty,
+            (int)GameDifficulty.Apocalypse,
+            (int)GameDifficulty.ExtremeApocalypse);
+    }
+
+    public static void StartNewRun(int chapter, GameDifficulty difficulty = GameDifficulty.PostApocalypse)
     {
         SaveData data = GetSaveData();
         data.hasActiveRun = true;
         data.currentChapter = Mathf.Clamp(chapter, 1, 5);
         data.currentZoneIndex = 0;
         data.currentNodeId = -1;
+        data.difficulty = (int)difficulty;
+        data.hasSelectedStarterBonus = false;
+        data.money = 0;
+        data.material = 0;
+        data.clearedNodeIds?.Clear();
+        data.inventory?.Clear();
+        data.partyUnitStates?.Clear();
+        EnsurePartySlotsCapacity(data);
+        for (int i = 0; i < data.partySlotUnitNames.Count; i++)
+            data.partySlotUnitNames[i] = "";
+
         if (ChapterManager.instance != null)
         {
             ChapterManager.instance.StartChapter(data.currentChapter);
@@ -623,7 +671,22 @@ public class Save : MonoBehaviour
         data.mapSeed = CreateMapSeed();
 
         CommitSave();
-        Debug.Log($"<color=green>[Save]</color> 제 {data.currentChapter}챕터 신규 런 시작 세이브 저장 완료");
+        Debug.Log($"<color=green>[Save]</color> 제 {data.currentChapter}챕터 신규 런 시작 ({difficulty}) 세이브 저장 완료");
+    }
+
+    public static bool HasSelectedStarterBonus()
+    {
+        return GetSaveData().hasSelectedStarterBonus;
+    }
+
+    public static void MarkStarterBonusSelected()
+    {
+        SaveData data = GetSaveData();
+        if (data.hasSelectedStarterBonus)
+            return;
+
+        data.hasSelectedStarterBonus = true;
+        CommitSave();
     }
 
     /// <summary>현재 지역 맵을 재생성해도 같은 구조가 나오도록 지역별 시드를 관리합니다.</summary>
@@ -723,6 +786,34 @@ public class Save : MonoBehaviour
         data.currentNodeId = -1;
         CommitSave();
         Debug.Log("<color=orange>[Save]</color> 현재 런 종료 처리 완료");
+    }
+
+    public static bool HasWatchedStory(string storyId)
+    {
+        if (string.IsNullOrEmpty(storyId))
+            return false;
+
+        SaveData data = GetSaveData();
+        return data?.watchedStoryIds != null && data.watchedStoryIds.Contains(storyId);
+    }
+
+    public static void MarkStoryWatched(string storyId)
+    {
+        if (string.IsNullOrEmpty(storyId))
+            return;
+
+        SaveData data = GetSaveData();
+        if (data == null)
+            return;
+
+        if (data.watchedStoryIds == null)
+            data.watchedStoryIds = new List<string>();
+
+        if (!data.watchedStoryIds.Contains(storyId))
+        {
+            data.watchedStoryIds.Add(storyId);
+            CommitSave();
+        }
     }
 
     public void SaveGame()
@@ -836,6 +927,7 @@ public class Save : MonoBehaviour
         {
             PartyManager.instance.LoadParty();
             RestorePartyUnitStates(data);
+            PartyManager.instance.PruneDeadUnits();
         }
 
         // 재화 로드 (CurrencyManager)
@@ -934,20 +1026,37 @@ public class Save : MonoBehaviour
 
     private int GetCurrentLanguageIndex()
     {
+        return GetCurrentLanguageIndexStatic();
+    }
+
+    private static int GetCurrentLanguageIndexStatic()
+    {
         if (LocalizationSettings.SelectedLocale == null || LocalizationSettings.AvailableLocales == null)
             return 0;
 
-        return LocalizationSettings.SelectedLocale == LocalizationSettings.AvailableLocales.Locales[0] ? 0 : 1;
+        int index = LocalizationSettings.AvailableLocales.Locales.IndexOf(LocalizationSettings.SelectedLocale);
+        return index >= 0 ? index : 0;
     }
 
-    private void ChangeLanguage(int index)
+    private static void ApplyLanguage(int index)
     {
+        var initOp = LocalizationSettings.InitializationOperation;
+        if (!initOp.IsDone)
+            initOp.WaitForCompletion();
+
         if (LocalizationSettings.AvailableLocales == null || LocalizationSettings.AvailableLocales.Locales.Count == 0)
             return;
 
         if (index < 0 || index >= LocalizationSettings.AvailableLocales.Locales.Count)
             return;
 
-        LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.Locales[index];
+        var targetLocale = LocalizationSettings.AvailableLocales.Locales[index];
+        if (LocalizationSettings.SelectedLocale != targetLocale)
+            LocalizationSettings.SelectedLocale = targetLocale;
+    }
+
+    private void ChangeLanguage(int index)
+    {
+        ApplyLanguage(index);
     }
 }
