@@ -35,6 +35,37 @@ public class FactoryAddUnit : MonoBehaviour, IPointerClickHandler
     private void OnEnable()
     {
         OnSetCanClickAll += SetCanClickState;
+
+        if (PartyManager.instance != null && MyUnit != null && PartyManager.instance.HasUnit(MyUnit))
+        {
+            gameObject.SetActive(false);
+        }
+    }
+
+    public void RefreshAvailability()
+    {
+        bool isInParty = PartyManager.instance != null && MyUnit != null && PartyManager.instance.HasUnit(MyUnit);
+        gameObject.SetActive(!isInParty);
+
+        if (MyUnit != null && MyUnit.gameObject.scene.IsValid() && MyUnit.gameObject != gameObject)
+        {
+            MyUnit.gameObject.SetActive(!isInParty);
+        }
+    }
+
+    public static void RefreshAllInHierarchy(Transform root)
+    {
+        if (root == null)
+            return;
+
+        FactoryAddUnit[] units = root.GetComponentsInChildren<FactoryAddUnit>(true);
+        for (int i = 0; i < units.Length; i++)
+        {
+            if (units[i] != null)
+            {
+                units[i].RefreshAvailability();
+            }
+        }
     }
 
     private void OnDisable()
@@ -107,7 +138,10 @@ public class FactoryAddUnit : MonoBehaviour, IPointerClickHandler
         if (success)
         {
             PartyManager.instance.SaveParty();
-            MyUnit.gameObject.SetActive(false);
+            if (MyUnit.gameObject.scene.IsValid() && MyUnit.gameObject != gameObject)
+            {
+                MyUnit.gameObject.SetActive(false);
+            }
             gameObject.SetActive(false);
 
             // 유닛 1명을 추가했으므로 다시 모든 선택 상태를 잠급니다.

@@ -62,6 +62,9 @@ public class MinimapUI : MonoBehaviour
         new Dictionary<RoomNode, MinimapNodeIcon>();
 
     private RoomNode lastCurrentNode;
+    private List<RoomNode> lastBuiltNodes;
+    private int lastBuiltNodeCount = -1;
+    private RoomNode lastBuiltFirstNode;
     private float    refreshTimer;
     private const float RefreshInterval = 0.5f; // 0.5초마다 갱신 폴링
 
@@ -118,8 +121,11 @@ public class MinimapUI : MonoBehaviour
     {
         if (minimapRoot == null) return;
 
-        // 열 때마다 최신 맵으로 재빌드
-        BuildMap();
+        // 맵 노드가 실제로 바뀐 경우에만 아이콘을 재빌드 (불필요한 Instantiate/Destroy 방지)
+        if (!IsMapCacheValid())
+            BuildMap();
+        else if (RoomManager.instance != null)
+            RefreshClearedStates(RoomManager.instance.GetCurrentNode());
 
         minimapRoot.SetActive(true);
 
@@ -164,6 +170,19 @@ public class MinimapUI : MonoBehaviour
     // 맵 빌드
     // ──────────────────────────────────────────
 
+    private bool IsMapCacheValid()
+    {
+        if (RoomManager.instance == null || RoomManager.instance.allNodes == null)
+            return false;
+
+        List<RoomNode> nodes = RoomManager.instance.allNodes;
+        RoomNode firstNode = nodes.Count > 0 ? nodes[0] : null;
+        return nodeIcons.Count > 0 &&
+               lastBuiltNodes == nodes &&
+               lastBuiltNodeCount == nodes.Count &&
+               lastBuiltFirstNode == firstNode;
+    }
+
     private void BuildMap()
     {
         if (iconContainer == null)
@@ -207,6 +226,10 @@ public class MinimapUI : MonoBehaviour
 
         // 컨테이너 크기를 내용에 맞게 자동 조정 (ScrollRect와 함께 쓸 때 유용)
         FitContainer(nodes, step);
+
+        lastBuiltNodes = nodes;
+        lastBuiltNodeCount = nodes.Count;
+        lastBuiltFirstNode = nodes.Count > 0 ? nodes[0] : null;
     }
 
     private void ClearIcons()
@@ -218,6 +241,9 @@ public class MinimapUI : MonoBehaviour
         }
         nodeIcons.Clear();
         lastCurrentNode = null;
+        lastBuiltNodes = null;
+        lastBuiltNodeCount = -1;
+        lastBuiltFirstNode = null;
     }
 
     /// <summary>노드들의 그리드 범위에 맞게 iconContainer 크기를 조정합니다.</summary>

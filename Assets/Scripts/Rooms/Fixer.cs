@@ -188,14 +188,7 @@ public class Fixer : MonoBehaviour, IPointerClickHandler
             PartyManager.instance.RecallParty();
         }
 
-        PartymenuSpawn[] spawners =
-            FindObjectsByType<PartymenuSpawn>(); 
-
-        foreach (PartymenuSpawn spawner in spawners)
-        {
-            if (spawner != null)
-                spawner.RecallSpawnedUnits();
-        }
+        PartymenuSpawn.RecallAllSpawnedUnits();
 
         Debug.Log("[Fixer] 수리용 파티 유닛 회수 완료");
         HideForRobotUI.SetActive(false);

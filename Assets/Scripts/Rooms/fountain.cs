@@ -304,14 +304,7 @@ public class fountain : MonoBehaviour
         if (PartyManager.instance != null)
             PartyManager.instance.RecallParty();
 
-        PartymenuSpawn[] spawners =
-            FindObjectsByType<PartymenuSpawn>();
-
-        foreach (PartymenuSpawn spawner in spawners)
-        {
-            if (spawner != null)
-                spawner.RecallSpawnedUnits();
-        }
+        PartymenuSpawn.RecallAllSpawnedUnits();
 
         Debug.Log("[Fountain] 파티 유닛 회수 완료");
         HideUI.SetActive(false);

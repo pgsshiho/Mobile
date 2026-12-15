@@ -879,7 +879,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8dc8484911e15ff4d81c756952814723, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f402b3dc05e57014c9ad2afe209b8bf3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2236,6 +2236,8 @@ MonoBehaviour:
   zoneType: 0
   roomName: ForestFactory
   enemySpawnPoints: []
+  enemyPoolOverride: {fileID: 0}
+  enemyPrefabs: []
   enemies:
   - {fileID: 1669151837191854026, guid: a40a920696447354284c6286375d1e76, type: 3}
   minEnemyCount: 2

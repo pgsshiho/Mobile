@@ -175,6 +175,7 @@ public class Room : MonoBehaviour
 
             case RoomType.RobotFactory:
                 Debug.Log("로봇 공장 입장");
+                FactoryAddUnit.RefreshAllInHierarchy(transform);
                 EnterEvent();
                 break;
 
