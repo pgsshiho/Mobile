@@ -167,6 +167,24 @@ public class PartymenuSpawn : MonoBehaviour
     /// 소환한 파티 유닛을 모두 회수합니다.
     /// PartyManager의 파티 데이터는 유지합니다.
     /// </summary>
+    /// <summary>
+    /// 씬에 등록된 모든 PartymenuSpawn의 소환 유닛을 FindObjectsByType 없이 회수합니다.
+    /// </summary>
+    public static void RecallAllSpawnedUnits()
+    {
+        for (int i = activeSpawners.Count - 1; i >= 0; i--)
+        {
+            PartymenuSpawn spawner = activeSpawners[i];
+            if (spawner == null)
+            {
+                activeSpawners.RemoveAt(i);
+                continue;
+            }
+
+            spawner.RecallSpawnedUnits();
+        }
+    }
+
     public void RecallSpawnedUnits()
     {
         ClearSpawnedUnits();

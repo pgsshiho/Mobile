@@ -6,6 +6,9 @@ public class CallToArms : SkillBase
     [Tooltip("소환할 작은 외계인 프리팹 (Resources/Enemy/Parasite)")]
     public GameObject minionPrefab;
 
+    private static GameObject cachedFallbackMinionPrefab;
+    private static bool searchedFallbackMinionPrefab;
+
     public override void Use(Unit user, Unit target, SkillData skill)
     {
         if (user == null) return;
@@ -13,7 +16,14 @@ public class CallToArms : SkillBase
         GameObject prefab = minionPrefab;
         if (prefab == null)
         {
-            prefab = Resources.Load<GameObject>("Enemy/Parasite");
+            if (!searchedFallbackMinionPrefab)
+            {
+                searchedFallbackMinionPrefab = true;
+                cachedFallbackMinionPrefab = Resources.Load<GameObject>("Enemy/Parasite");
+                if (cachedFallbackMinionPrefab == null)
+                    cachedFallbackMinionPrefab = Resources.Load<GameObject>("Enemy/Forest/Parasite");
+            }
+            prefab = cachedFallbackMinionPrefab;
         }
 
         if (prefab == null)
@@ -26,16 +36,10 @@ public class CallToArms : SkillBase
             ? BattleManager.instance.Enemy.Length
             : 4;
 
+        int aliveCount = Enemy.CountAliveBattleEnemies();
         int spawnedCount = 0;
         for (int i = 0; i < 2; i++)
         {
-            Enemy[] existingEnemies = Object.FindObjectsByType<Enemy>();
-            int aliveCount = 0;
-            foreach (Enemy e in existingEnemies)
-            {
-                if (e != null && e.health > 0) aliveCount++;
-            }
-
             if (aliveCount >= maxSlots)
             {
                 Debug.Log($"[전원 집결] 슬롯이 가득 차 더 이상 소환할 수 없습니다 ({aliveCount}/{maxSlots}).");
@@ -62,6 +66,7 @@ public class CallToArms : SkillBase
             {
                 TurnManager.instance.turnList.Add(minionEnemy);
             }
+            aliveCount++;
             spawnedCount++;
         }
 

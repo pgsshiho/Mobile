@@ -6,17 +6,15 @@ public class LayEgg : SkillBase
     [Tooltip("소환할 알 프리팹 (Resources/Enemy/Egg 또는 직접 할당)")]
     public GameObject eggPrefab;
 
+    private static GameObject cachedFallbackEggPrefab;
+    private static bool searchedFallbackEggPrefab;
+
     public override void Use(Unit user, Unit target, SkillData skill)
     {
         if (user == null) return;
 
         // 적 최대 인원수(4마리) 체크
-        Enemy[] existingEnemies = Object.FindObjectsByType<Enemy>();
-        int aliveCount = 0;
-        foreach (Enemy e in existingEnemies)
-        {
-            if (e != null && e.health > 0) aliveCount++;
-        }
+        int aliveCount = Enemy.CountAliveBattleEnemies();
 
         int maxSlots = (BattleManager.instance != null && BattleManager.instance.Enemy != null && BattleManager.instance.Enemy.Length > 0)
             ? BattleManager.instance.Enemy.Length
@@ -31,7 +29,12 @@ public class LayEgg : SkillBase
         GameObject prefabToSpawn = eggPrefab;
         if (prefabToSpawn == null)
         {
-            prefabToSpawn = Resources.Load<GameObject>("Enemy/Egg");
+            if (!searchedFallbackEggPrefab)
+            {
+                searchedFallbackEggPrefab = true;
+                cachedFallbackEggPrefab = Resources.Load<GameObject>("Enemy/Egg");
+            }
+            prefabToSpawn = cachedFallbackEggPrefab;
         }
 
         if (prefabToSpawn != null)

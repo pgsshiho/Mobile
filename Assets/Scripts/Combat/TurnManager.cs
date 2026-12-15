@@ -9,6 +9,9 @@ public class TurnManager : MonoBehaviour
 
     public Unit currentUnit;
 
+    /// <summary>현재 전투 라운드입니다. 전투 시작 시 1이며 모든 생존 유닛이 행동하면 증가합니다.</summary>
+    public int CurrentRound { get; private set; } = 1;
+
     int currentTurnIndex = 0;
     bool battleEnded = false;
 
@@ -54,8 +57,8 @@ public class TurnManager : MonoBehaviour
             }
         }
 
-        turnList.Sort((a, b) =>
-            b.GetSpeed().CompareTo(a.GetSpeed()));
+        CurrentRound = 1;
+        SortTurnListByCurrentSpeed();
 
         currentTurnIndex = 0;
 
@@ -172,9 +175,56 @@ public class TurnManager : MonoBehaviour
         currentTurnIndex++;
 
         if (currentTurnIndex >= turnList.Count)
+        {
             currentTurnIndex = 0;
+            CurrentRound++;
+
+            // 버프/디버프/상태이상으로 바뀐 최종 속도를 다음 라운드부터 반영한다.
+            // 턴 진행 중에는 순서를 유지하여 중복 행동이나 턴 누락을 방지한다.
+            SortTurnListByCurrentSpeed();
+            Debug.Log($"[TurnManager] {CurrentRound}라운드 시작 - 현재 속도로 턴 순서 갱신");
+        }
 
         StartTurn();
+    }
+
+    /// <summary>
+    /// 살아있는 유닛을 최종 속도 내림차순으로 정렬한다.
+    /// 속도가 동률이면 플레이어가 적보다 먼저 행동하며,
+    /// 같은 진영 안에서는 직전 순서를 유지해 매 라운드 순서가 불필요하게 흔들리지 않게 한다.
+    /// </summary>
+    private void SortTurnListByCurrentSpeed()
+    {
+        EnsureLayersCached();
+
+        Dictionary<Unit, int> previousOrder = new Dictionary<Unit, int>();
+
+        for (int i = 0; i < turnList.Count; i++)
+        {
+            Unit unit = turnList[i];
+            if (unit != null && !previousOrder.ContainsKey(unit))
+                previousOrder.Add(unit, i);
+        }
+
+        turnList.Sort((a, b) =>
+        {
+            int speedComparison = b.GetSpeed().CompareTo(a.GetSpeed());
+            if (speedComparison != 0)
+                return speedComparison;
+
+            bool aIsPlayer = a != null && a.gameObject.layer == playerLayer;
+            bool bIsPlayer = b != null && b.gameObject.layer == playerLayer;
+            if (aIsPlayer != bIsPlayer)
+                return aIsPlayer ? -1 : 1;
+
+            int aPreviousIndex = previousOrder.TryGetValue(a, out int aIndex)
+                ? aIndex
+                : int.MaxValue;
+            int bPreviousIndex = previousOrder.TryGetValue(b, out int bIndex)
+                ? bIndex
+                : int.MaxValue;
+            return aPreviousIndex.CompareTo(bPreviousIndex);
+        });
     }
 
     public void RemoveUnit(Unit unit)

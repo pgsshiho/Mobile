@@ -1283,6 +1283,7 @@ public class BattleManager : MonoBehaviour
         HideBattleUIEX();
 
         DisableBattleUnits();
+        PartyManager.instance?.PruneDeadUnits();
 
         if (battleUI != null)
             battleUI.SetActive(false);
@@ -1324,9 +1325,10 @@ public class BattleManager : MonoBehaviour
         }
         else
         {
-            AudioManager.instance.StopBattleBgm();
+            AudioManager.instance?.StopBattleBgm();
+            // 슬롯 전체를 삭제하면 해금 챕터/클리어 기록 등 메타 데이터까지 사라지므로 현재 런만 종료한다.
+            Save.EndCurrentRun();
             SceneChanger.BG("Mainmenu");
-            Save.DeleteSaveSlot(Save.activeSlot);
             Debug.Log("패배!");
         }
     }

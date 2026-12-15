@@ -14,12 +14,7 @@ public class FrogUnit : Enemy
     protected override SkillData ChooseSkill()
     {
         // 적 슬롯이 꽉 찼으면 알 낳기 스킬 제외
-        Enemy[] existingEnemies = Object.FindObjectsByType<Enemy>();
-        int aliveCount = 0;
-        foreach (Enemy e in existingEnemies)
-        {
-            if (e != null && e.health > 0) aliveCount++;
-        }
+        int aliveCount = CountAliveBattleEnemies();
 
         int maxSlots = (BattleManager.instance != null && BattleManager.instance.Enemy != null && BattleManager.instance.Enemy.Length > 0)
             ? BattleManager.instance.Enemy.Length

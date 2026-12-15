@@ -30,23 +30,7 @@ public class PlayerUnit :
 
     private void EnsurePointerClickSupport()
     {
-        if (GetComponent<Collider2D>() == null)
-        {
-            BoxCollider2D collider = gameObject.AddComponent<BoxCollider2D>();
-            SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-
-            if (spriteRenderer != null && spriteRenderer.sprite != null)
-            {
-                collider.size = spriteRenderer.sprite.bounds.size;
-            }
-        }
-
-        Camera mainCamera = Camera.main;
-        if (mainCamera != null &&
-            mainCamera.GetComponent<Physics2DRaycaster>() == null)
-        {
-            mainCamera.gameObject.AddComponent<Physics2DRaycaster>();
-        }
+        EnsurePointerColliderAndRaycaster();
     }
 
     public override void MyTurn()
