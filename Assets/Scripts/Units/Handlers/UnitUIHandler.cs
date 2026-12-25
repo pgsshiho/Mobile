@@ -28,6 +28,11 @@ public class UnitUIHandler
 
     private Transform dynamicIconContainer;
 
+    private static GameObject cachedDefaultDamageTextPrefab;
+    private static bool searchedDefaultDamageTextPrefab;
+    private static StatusIconSet cachedDefaultStatusIconSet;
+    private static bool searchedDefaultStatusIconSet;
+
     // 생성자 1: StatusIconSet 사용
     public UnitUIHandler(
         Unit owner,
@@ -166,9 +171,12 @@ public class UnitUIHandler
 
         if (prefab == null)
         {
-            prefab = Resources.Load<GameObject>(
-                "Prefabs/UI/Text (TMP)"
-            );
+            if (!searchedDefaultDamageTextPrefab)
+            {
+                searchedDefaultDamageTextPrefab = true;
+                cachedDefaultDamageTextPrefab = Resources.Load<GameObject>("Prefabs/UI/Text (TMP)");
+            }
+            prefab = cachedDefaultDamageTextPrefab;
         }
 
         if (prefab == null)
@@ -486,14 +494,17 @@ public class UnitUIHandler
             }
         }
 
-        StatusIconSet defaultSet =
-            Resources.Load<StatusIconSet>(
+        if (!searchedDefaultStatusIconSet)
+        {
+            searchedDefaultStatusIconSet = true;
+            cachedDefaultStatusIconSet = Resources.Load<StatusIconSet>(
                 "ScriptableObjects/StatusEffects/StatusIconSet"
             );
+        }
 
-        if (defaultSet != null)
+        if (cachedDefaultStatusIconSet != null)
         {
-            Sprite s = defaultSet.GetIcon(type);
+            Sprite s = cachedDefaultStatusIconSet.GetIcon(type);
 
             if (s != null)
                 return s;

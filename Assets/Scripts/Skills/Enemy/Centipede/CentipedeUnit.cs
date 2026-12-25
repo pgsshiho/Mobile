@@ -32,15 +32,22 @@ public class CentipedeUnit : Enemy
     [Tooltip("늘어나기 시 소환될 지네 마디 프리팹 (Resources/Enemy/CentipedeSegment)")]
     public GameObject segmentPrefab;
 
+    private static GameObject cachedFallbackSegmentPrefab;
+    private static bool searchedFallbackSegmentPrefab;
+
     [Header("소환된 마디 목록")]
     public List<CentipedeSegmentUnit> spawnedSegments = new List<CentipedeSegmentUnit>();
 
     protected override void Awake()
     {
         base.Awake();
-        if (originalMaxHp <= 0)
+        if (!isSplit && maxHealth > 0f)
         {
-            originalMaxHp = maxHealth > 0 ? maxHealth : 210f;
+            originalMaxHp = maxHealth;
+        }
+        else if (originalMaxHp <= 0f)
+        {
+            originalMaxHp = 210f;
         }
     }
 
@@ -135,11 +142,16 @@ public class CentipedeUnit : Enemy
         GameObject prefabToSpawn = segmentPrefab;
         if (prefabToSpawn == null)
         {
-            prefabToSpawn = Resources.Load<GameObject>("Enemy/CentipedeSegment");
-        }
-        if (prefabToSpawn == null)
-        {
-            prefabToSpawn = Resources.Load<GameObject>("Enemy/Centipede");
+            if (!searchedFallbackSegmentPrefab)
+            {
+                searchedFallbackSegmentPrefab = true;
+                cachedFallbackSegmentPrefab = Resources.Load<GameObject>("Enemy/CentipedeSegment");
+                if (cachedFallbackSegmentPrefab == null)
+                    cachedFallbackSegmentPrefab = Resources.Load<GameObject>("Enemy/Centipede");
+                if (cachedFallbackSegmentPrefab == null)
+                    cachedFallbackSegmentPrefab = Resources.Load<GameObject>("Enemy/Forest/Centipede");
+            }
+            prefabToSpawn = cachedFallbackSegmentPrefab;
         }
 
         Transform[] enemySlots = BattleManager.instance != null ? BattleManager.instance.Enemy : null;

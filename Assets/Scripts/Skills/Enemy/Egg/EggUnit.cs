@@ -8,6 +8,9 @@ using UnityEngine;
 /// </summary>
 public class EggUnit : Enemy
 {
+    private static GameObject cachedTadpolePrefab;
+    private static bool searchedTadpolePrefab;
+
     [Header("부화 설정")]
     [Tooltip("부화에 필요한 턴 수")]
     public int turnsToHatch = 2;
@@ -38,7 +41,12 @@ public class EggUnit : Enemy
         GameObject prefab = tadpolePrefab;
         if (prefab == null)
         {
-            prefab = Resources.Load<GameObject>("Enemy/Tadpole");
+            if (!searchedTadpolePrefab)
+            {
+                searchedTadpolePrefab = true;
+                cachedTadpolePrefab = Resources.Load<GameObject>("Enemy/Tadpole");
+            }
+            prefab = cachedTadpolePrefab;
         }
 
         if (prefab != null)

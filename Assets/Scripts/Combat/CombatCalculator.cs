@@ -70,6 +70,12 @@ public static class CombatCalculator
             }
         }
 
+        // 무장 오염: 무기/무장 계통 오염으로 공격력 20% 감소
+        if (unit.isWeaponPollution)
+        {
+            finalAttack = Mathf.RoundToInt(finalAttack * 0.8f);
+        }
+
         return Mathf.Max(0, finalAttack);
     }
 
@@ -193,6 +199,12 @@ public static class CombatCalculator
         if (unit.isGhosting)
         {
             finalAccuracy -= unit.ghostingMissPenalty;
+        }
+
+        // 무장 오염: 조준/무장 신뢰도 저하로 명중률 감소
+        if (unit.isWeaponPollution)
+        {
+            finalAccuracy -= 10;
         }
 
         return Mathf.Clamp(finalAccuracy, 0, 100);

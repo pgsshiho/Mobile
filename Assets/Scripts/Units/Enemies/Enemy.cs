@@ -38,6 +38,8 @@ public class Enemy :
     private SpriteRenderer spriteRenderer;
     private Color defaultColor = Color.white;
     private readonly List<Unit> alivePlayersBuffer = new List<Unit>(4);
+    private int enemyTurnCount = 0;
+    private bool isDifficultyScaled = false;
 
     // WaitForSeconds 캐싱 (GC 스파이크 방지)
     private WaitForSeconds cachedAttackDelayWait;
@@ -65,6 +67,58 @@ public class Enemy :
         return cachedEndTurnDelayWait;
     }
 
+    public override void InitializeStats(bool forceReset = false)
+    {
+        base.InitializeStats(forceReset);
+
+        if (Application.isPlaying && (!isDifficultyScaled || forceReset))
+        {
+            ApplyDifficultyScaling(resetToFullHealth: forceReset || !isDifficultyScaled);
+        }
+    }
+
+    private void ApplyDifficultyScaling(bool resetToFullHealth)
+    {
+        float multiplier = DifficultySettings.GetEnemyStatMultiplier(Save.GetCurrentDifficulty());
+        isDifficultyScaled = true;
+
+        if (Mathf.Approximately(multiplier, 1f))
+            return;
+
+        float baseMaxHp = Mathf.Max(1f, maxHealth);
+        float scaledMaxHp = Mathf.Max(1f, Mathf.Round(baseMaxHp * multiplier));
+
+        if (resetToFullHealth || Mathf.Approximately(health, baseMaxHp))
+            health = scaledMaxHp;
+        else
+            health = Mathf.Clamp(Mathf.Round(health * multiplier), 1f, scaledMaxHp);
+
+        maxHealth = scaledMaxHp;
+        attackPower = ScaleIntStat(attackPower, multiplier, min: 1);
+        defensePower = ScaleIntStat(defensePower, multiplier, min: 0);
+        specialArmor = ScaleIntStat(specialArmor, multiplier, min: 0);
+        criticalChance = Mathf.Clamp(criticalChance * multiplier, 0f, 100f);
+        accuracy = Mathf.Clamp(Mathf.RoundToInt(accuracy * multiplier), 0, 100);
+        dodgeChance = Mathf.Clamp01(dodgeChance * multiplier);
+        speed = ScaleIntStat(speed, multiplier, min: 1);
+
+        rustChance = Mathf.Clamp(Mathf.RoundToInt(rustChance * multiplier), 0, 100);
+        rustDamage = ScaleIntStat(rustDamage, multiplier, min: 0);
+        oxidationDamage = ScaleIntStat(oxidationDamage, multiplier, min: 0);
+        bleedInflictDamage = ScaleIntStat(bleedInflictDamage, multiplier, min: 0);
+        oilLeakInflictDamage = ScaleIntStat(oilLeakInflictDamage, multiplier, min: 0);
+        overheatInflictDamage = ScaleIntStat(overheatInflictDamage, multiplier, min: 0);
+        fireInflictDamage = ScaleIntStat(fireInflictDamage, multiplier, min: 0);
+    }
+
+    private static int ScaleIntStat(int baseValue, float multiplier, int min)
+    {
+        if (baseValue <= 0)
+            return baseValue;
+
+        return Mathf.Max(min, Mathf.RoundToInt(baseValue * multiplier));
+    }
+
     protected override void Awake()
     {
         base.Awake();
@@ -74,6 +128,11 @@ public class Enemy :
             defaultColor = spriteRenderer.color;
         }
         EnsurePointerClickSupport();
+    }
+
+    protected virtual void OnEnable()
+    {
+        enemyTurnCount = 0;
     }
 
     protected virtual void Start()
@@ -102,27 +161,12 @@ public class Enemy :
 
     private void EnsurePointerClickSupport()
     {
-        if (GetComponent<Collider2D>() == null)
-        {
-            BoxCollider2D collider = gameObject.AddComponent<BoxCollider2D>();
-            SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-
-            if (spriteRenderer != null && spriteRenderer.sprite != null)
-            {
-                collider.size = spriteRenderer.sprite.bounds.size;
-            }
-        }
-
-        Camera mainCamera = Camera.main;
-        if (mainCamera != null &&
-            mainCamera.GetComponent<Physics2DRaycaster>() == null)
-        {
-            mainCamera.gameObject.AddComponent<Physics2DRaycaster>();
-        }
+        EnsurePointerColliderAndRaycaster();
     }
 
     public override void MyTurn()
     {
+        enemyTurnCount++;
         base.MyTurn();
 
         // 상태이상으로 사망했거나
@@ -271,12 +315,31 @@ public class Enemy :
                 return allSkill;
         }
 
-        List<SkillData> usableSkills = skills.FindAll(skill =>
-            skill != null && !IsSkillDisabledByFuse(skill));
+        List<SkillData> usableSkills = skills.FindAll(CanUseSkill);
 
         return usableSkills.Count > 0
             ? usableSkills[Random.Range(0, usableSkills.Count)]
             : null;
+    }
+
+    protected virtual bool CanUseSkill(SkillData skill)
+    {
+        if (skill == null || IsSkillDisabledByFuse(skill))
+            return false;
+
+        // 자폭 스킬은 전투 첫 턴(1라운드 또는 본인의 첫 행동 턴)에 사용할 수 없도록 제한한다.
+        if (skill.skillLogic is SelfDestruct && IsFirstTurnForSelfDestruct())
+            return false;
+
+        return true;
+    }
+
+    private bool IsFirstTurnForSelfDestruct()
+    {
+        if (enemyTurnCount <= 1)
+            return true;
+
+        return TurnManager.instance != null && TurnManager.instance.CurrentRound <= 1;
     }
 
     SkillData FindSkill(TargetType type)
@@ -285,7 +348,7 @@ public class Enemy :
         {
             if (skill != null &&
                 skill.targetType == type &&
-                !IsSkillDisabledByFuse(skill))
+                CanUseSkill(skill))
             {
                 return skill;
             }
@@ -518,6 +581,29 @@ public class Enemy :
         }
 
         return allies;
+    }
+
+    public static int CountAliveBattleEnemies()
+    {
+        if (TurnManager.instance != null && TurnManager.instance.turnList != null && TurnManager.instance.turnList.Count > 0)
+        {
+            int count = 0;
+            foreach (Unit u in TurnManager.instance.turnList)
+            {
+                if (u is Enemy && u.health > 0)
+                    count++;
+            }
+            return count;
+        }
+
+        Enemy[] existingEnemies = Object.FindObjectsByType<Enemy>();
+        int fallbackCount = 0;
+        foreach (Enemy e in existingEnemies)
+        {
+            if (e != null && e.health > 0)
+                fallbackCount++;
+        }
+        return fallbackCount;
     }
 
     public Unit GetAllyTarget()

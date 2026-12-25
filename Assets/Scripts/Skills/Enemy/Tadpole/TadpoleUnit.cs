@@ -8,6 +8,9 @@ using UnityEngine;
 /// </summary>
 public class TadpoleUnit : Enemy
 {
+    private static GameObject cachedFrogPrefab;
+    private static bool searchedFrogPrefab;
+
     [Header("성장 설정")]
     [Tooltip("성장에 필요한 턴 수")]
     public int turnsToGrow = 3;
@@ -38,7 +41,12 @@ public class TadpoleUnit : Enemy
         GameObject prefab = frogPrefab;
         if (prefab == null)
         {
-            prefab = Resources.Load<GameObject>("Enemy/Frog");
+            if (!searchedFrogPrefab)
+            {
+                searchedFrogPrefab = true;
+                cachedFrogPrefab = Resources.Load<GameObject>("Enemy/Frog");
+            }
+            prefab = cachedFrogPrefab;
         }
 
         if (prefab != null)

@@ -213,9 +213,12 @@ protected bool turnEndedBySystem = false;
     private UnitBuffHandler buffHandler;
     private UnitStatusHandler statusHandler;
     private UnitUIHandler uiHandler;
+    private UnitHealthBarFeedback healthBarFeedback;
     private Slider healthSlider;
     private float displayedHealth = float.NaN;
     private float displayedMaxHealth = float.NaN;
+
+    public bool IsDying => isDying;
 
     public SpriteRenderer sp;
 
@@ -325,14 +328,21 @@ protected bool turnEndedBySystem = false;
         InitializeStats();
         EnsureInitialized();
         CacheHealthBar();
+        healthBarFeedback?.SyncImmediate(health, maxHealth);
         UpdateHealthBar();
+    }
+
+    protected virtual void OnDisable()
+    {
+        healthBarFeedback?.ResetVisualOffsets();
     }
 
     protected virtual void LateUpdate()
     {
         // 일부 스킬이 health 값을 직접 변경하므로 동기화는 유지한다.
-        // 단, 값이 달라졌을 때만 Slider를 갱신해 매 프레임 UI 재구축을 피한다.
+        // 단, 값이 달라졌을 때만 텍스트/목표치를 갱신하고 매 프레임 연출(Drain/Trail/Shake/Flash)을 진행한다.
         UpdateHealthBar();
+        healthBarFeedback?.Tick(Time.deltaTime);
     }
 
     private bool healthBarSearched = false;
@@ -364,6 +374,15 @@ protected bool turnEndedBySystem = false;
         {
             myHPtext = HPBar.GetComponentInChildren<TextMeshProUGUI>(true);
         }
+
+        EnsureHealthBarFeedback();
+        healthBarFeedback.BindSlider(healthSlider);
+    }
+
+    private void EnsureHealthBarFeedback()
+    {
+        if (healthBarFeedback == null)
+            healthBarFeedback = new UnitHealthBarFeedback(this);
     }
 
     public void UpdateHealthBar()
@@ -373,30 +392,29 @@ protected bool turnEndedBySystem = false;
             CacheHealthBar();
             displayedHealth = float.NaN;
             displayedMaxHealth = float.NaN;
+            healthBarFeedback?.SyncImmediate(health, maxHealth);
         }
 
         float sliderMax = Mathf.Max(1f, maxHealth);
         float currentHp = Mathf.Clamp(health, 0f, sliderMax);
 
-        // 1. HP 텍스트 즉시 갱신 (데미지/회복 시 즉각 반영)
-        if (myHPtext != null)
+        // 1. HP 텍스트 즉시 갱신 (값이 바뀐 경우에만 문자열 갱신)
+        if (myHPtext != null &&
+            (!Mathf.Approximately(displayedHealth, currentHp) ||
+             !Mathf.Approximately(displayedMaxHealth, sliderMax)))
         {
             myHPtext.text = $"{Mathf.RoundToInt(currentHp)}/{Mathf.RoundToInt(sliderMax)}";
         }
 
-        // 2. HP 슬라이더 갱신
+        displayedHealth = currentHp;
+        displayedMaxHealth = sliderMax;
+
+        // 2. HP 슬라이더 목표치 및 색상/잔상 동기화
         if (healthSlider != null)
         {
-            if (!Mathf.Approximately(displayedHealth, currentHp) ||
-                !Mathf.Approximately(displayedMaxHealth, sliderMax))
-            {
-                healthSlider.minValue = 0f;
-                healthSlider.maxValue = sliderMax;
-                healthSlider.SetValueWithoutNotify(currentHp);
-
-                displayedHealth = currentHp;
-                displayedMaxHealth = sliderMax;
-            }
+            EnsureHealthBarFeedback();
+            healthBarFeedback.BindSlider(healthSlider);
+            healthBarFeedback.UpdateTarget(currentHp, sliderMax);
         }
     }
 
@@ -545,6 +563,9 @@ protected bool turnEndedBySystem = false;
 
     public static readonly WaitForSeconds WaitOneSec = new WaitForSeconds(1.0f);
     public static readonly WaitForSeconds WaitHalfSec = new WaitForSeconds(0.5f);
+    private static readonly WaitForSeconds WaitDieFlash = new WaitForSeconds(0.2f);
+    private static readonly WaitForSeconds WaitDiePause = new WaitForSeconds(0.1f);
+    private static readonly WaitForSeconds WaitDieFallback = new WaitForSeconds(0.8f);
 
     private System.Collections.IEnumerator AttackFocusSequence(GameObject Self)
     {
@@ -577,10 +598,11 @@ protected bool turnEndedBySystem = false;
         if (isInvulnerable)
         {
             Debug.Log($"<color=yellow>[무적]</color> {Unitname}은(는) 무적 상태여서 공격이 무효화되었습니다!");
-            UIHandler?.ShowCombatText("무적", Color.yellow);
+            UIHandler?.ShowCombatText(LocalizationManager.GetLocalizedString("Invincible"), Color.yellow);
             return;
         }
 
+        float previousHealth = health;
         UIHandler.ShowDamageText(damage, type);
         health -= damage;
 
@@ -619,6 +641,12 @@ protected bool turnEndedBySystem = false;
         }
 
         UpdateHealthBar();
+
+        if (damage > 0)
+        {
+            EnsureHealthBarFeedback();
+            healthBarFeedback.PlayDamageFeedback(previousHealth, health, maxHealth, type);
+        }
     }
 
     /// <summary>
@@ -737,6 +765,7 @@ protected bool turnEndedBySystem = false;
             return;
 
         isDying = true;
+        healthBarFeedback?.ResetVisualOffsets();
 
         Debug.Log($"{Unitname} 사망");
 
@@ -761,9 +790,9 @@ protected bool turnEndedBySystem = false;
             Color originalColor = sp.color;
 
             sp.color = Color.red;
-            yield return new WaitForSeconds(0.2f);
+            yield return WaitDieFlash;
             sp.color = originalColor;
-            yield return new WaitForSeconds(0.1f);
+            yield return WaitDiePause;
 
             // 0.5초 동안 페이드 아웃
             float elapsed = 0f;
@@ -778,7 +807,7 @@ protected bool turnEndedBySystem = false;
         }
         else
         {
-            yield return new WaitForSeconds(0.8f);
+            yield return WaitDieFallback;
         }
 
         gameObject.SetActive(false);
@@ -966,5 +995,31 @@ protected bool turnEndedBySystem = false;
     public IEnumerator WaitSecond(float second)
     {
         yield return new WaitForSeconds(second);
+    }
+
+    private static Camera lastRaycasterCheckedCamera;
+
+    /// <summary>
+    /// 유닛 클릭 입력용 2D 콜라이더와 메인 카메라의 Physics2DRaycaster를 중복 검사 없이 보장한다.
+    /// </summary>
+    protected void EnsurePointerColliderAndRaycaster()
+    {
+        if (GetComponent<Collider2D>() == null)
+        {
+            BoxCollider2D collider = gameObject.AddComponent<BoxCollider2D>();
+            if (sp == null)
+                sp = GetComponent<SpriteRenderer>();
+
+            if (sp != null && sp.sprite != null)
+                collider.size = sp.sprite.bounds.size;
+        }
+
+        Camera mainCamera = Camera.main;
+        if (mainCamera != null && mainCamera != lastRaycasterCheckedCamera)
+        {
+            lastRaycasterCheckedCamera = mainCamera;
+            if (mainCamera.GetComponent<UnityEngine.EventSystems.Physics2DRaycaster>() == null)
+                mainCamera.gameObject.AddComponent<UnityEngine.EventSystems.Physics2DRaycaster>();
+        }
     }
 }

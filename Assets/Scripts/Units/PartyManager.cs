@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 public class PartyManager : MonoBehaviour
 {
     public static PartyManager instance;
+    public static event Action OnPartyChanged;
 
     public Unit[] partySlots = new Unit[4];
 
@@ -25,21 +27,16 @@ public class PartyManager : MonoBehaviour
     {
         bool hasAnyData = Save.HasPartySaveData(partySlots.Length);
 
+        ClearOwnedPartyInstances();
+
         for (int i = 0; i < partySlots.Length; i++)
         {
             string unitName = Save.GetPartySlotUnitName(i);
 
             if (!string.IsNullOrEmpty(unitName))
             {
-                Unit unit = Resources.Load<Unit>($"Unit/{unitName}");
-                if (unit != null)
-                {
-                    partySlots[i] = unit;
-                }
-                else
-                {
-                    partySlots[i] = null;
-                }
+                Unit prefab = Resources.Load<Unit>($"Unit/{unitName}");
+                partySlots[i] = CreatePartySlotInstance(prefab);
             }
             else
             {
@@ -52,6 +49,10 @@ public class PartyManager : MonoBehaviour
         {
             SetDefaultParty();
         }
+        else
+        {
+            NotifyPartyChanged();
+        }
     }
 
     private void SetDefaultParty()
@@ -61,31 +62,143 @@ public class PartyManager : MonoBehaviour
         Unit defaultWarrior = Resources.Load<Unit>("Unit/Cutter");
         if (defaultWarrior != null)
         {
-            partySlots[0] = defaultWarrior;
+            partySlots[0] = CreatePartySlotInstance(defaultWarrior);
         }
         SaveParty();
+        NotifyPartyChanged();
+    }
+
+    private void ClearOwnedPartyInstances()
+    {
+        if (partySlots == null)
+            return;
+
+        for (int i = 0; i < partySlots.Length; i++)
+        {
+            Unit existing = partySlots[i];
+            if (existing != null &&
+                existing.gameObject.scene.IsValid() &&
+                existing.transform.IsChildOf(transform))
+            {
+                Destroy(existing.gameObject);
+            }
+
+            partySlots[i] = null;
+        }
+    }
+
+    private Unit CreatePartySlotInstance(Unit source)
+    {
+        if (source == null)
+            return null;
+
+        // 씬 오브젝트(예: 방 UI에 배치된 유닛)가 전달된 경우에도 원본 씬 오브젝트를 직접 쓰지 않고
+        // Resources 프리팹 또는 복제본으로 새 인스턴스를 생성해 사망 후 재영입 시 상태가 오염되지 않게 한다.
+        string baseName = GetUnitBaseName(source);
+        Unit template = source;
+        if (source.gameObject.scene.IsValid() && !string.IsNullOrEmpty(baseName))
+        {
+            Unit resourcePrefab = Resources.Load<Unit>($"Unit/{baseName}");
+            if (resourcePrefab != null)
+                template = resourcePrefab;
+        }
+
+        Unit instance = Instantiate(template, transform);
+        instance.name = string.IsNullOrEmpty(baseName) ? template.name : baseName;
+        instance.gameObject.SetActive(false);
+        return instance;
+    }
+
+    private static string GetUnitBaseName(Unit unit)
+    {
+        return unit != null ? unit.name.Replace("(Clone)", "").Trim() : string.Empty;
+    }
+
+    private static bool IsSlotUnitAlive(Unit unit)
+    {
+        return unit != null && unit.health > 0f && !unit.IsDying;
+    }
+
+    private static void NotifyPartyChanged()
+    {
+        OnPartyChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// 현재 파티에 동일한 유닛이 살아있는 상태로 소속되어 있는지 확인합니다.
+    /// 사망했거나 제거된 유닛은 false를 반환하여 재영입이 가능하도록 합니다.
+    /// </summary>
+    public bool HasUnit(Unit unit)
+    {
+        if (unit == null || partySlots == null)
+            return false;
+
+        string targetName = GetUnitBaseName(unit);
+        for (int i = 0; i < partySlots.Length; i++)
+        {
+            Unit slotUnit = partySlots[i];
+            if (!IsSlotUnitAlive(slotUnit))
+                continue;
+
+            if (slotUnit == unit || (!string.IsNullOrEmpty(targetName) && GetUnitBaseName(slotUnit) == targetName))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// 사망 처리 중 전투가 종료되는 등의 이유로 파티 슬롯에 남은 사망 유닛을 즉시 정리합니다.
+    /// </summary>
+    public bool PruneDeadUnits()
+    {
+        if (partySlots == null)
+            return false;
+
+        bool removed = false;
+        for (int i = 0; i < partySlots.Length; i++)
+        {
+            Unit slotUnit = partySlots[i];
+            if (slotUnit == null || IsSlotUnitAlive(slotUnit))
+                continue;
+
+            partySlots[i] = null;
+            if (slotUnit.gameObject.scene.IsValid() && slotUnit.transform.IsChildOf(transform))
+            {
+                Destroy(slotUnit.gameObject);
+            }
+            removed = true;
+        }
+
+        if (removed)
+        {
+            ShiftPartyForward();
+            SaveParty();
+            NotifyPartyChanged();
+        }
+
+        return removed;
     }
 
     public bool Add(Unit unit)
     {
-        if (unit == null) return false;
+        if (unit == null || partySlots == null) return false;
 
-        bool isFull = true;
+        PruneDeadUnits();
 
-        for (int i = 0; i < partySlots.Length; i++)
-        {
-            if (partySlots[i] == unit) return false;
-            if (partySlots[i] == null) isFull = false;
-        }
+        if (HasUnit(unit))
+            return false;
 
-        if (isFull) return false;
+        if (IsPartyFull())
+            return false;
 
         for (int i = 0; i < partySlots.Length; i++)
         {
             if (partySlots[i] == null)
             {
-                partySlots[i] = unit;
+                partySlots[i] = CreatePartySlotInstance(unit);
                 SaveParty();
+                NotifyPartyChanged();
                 return true;
             }
         }
@@ -97,12 +210,19 @@ public class PartyManager : MonoBehaviour
     {
         if (unit == null) return false;
 
+        string targetName = GetUnitBaseName(unit);
         bool removed = false;
         for (int i = 0; i < partySlots.Length; i++)
         {
-            if (partySlots[i] == unit)
+            if (partySlots[i] == unit ||
+                (!string.IsNullOrEmpty(targetName) && GetUnitBaseName(partySlots[i]) == targetName))
             {
+                Unit old = partySlots[i];
                 partySlots[i] = null;
+                if (old != null && old.gameObject.scene.IsValid() && old.transform.IsChildOf(transform))
+                {
+                    Destroy(old.gameObject);
+                }
                 removed = true;
                 break;
             }
@@ -112,13 +232,14 @@ public class PartyManager : MonoBehaviour
         {
             ShiftPartyForward();
             SaveParty();
+            NotifyPartyChanged();
         }
 
         return removed;
     }
 
     /// <summary>
-    /// 빈 슬롯(null 또는 비활성화/사망 유닛)을 건너뛰고 살아있는 파티원들을 0번 슬롯부터 순서대로 앞으로 당겨 정렬합니다.
+    /// 빈 슬롯(null 또는 사망 유닛)을 건너뛰고 살아있는 파티원들을 0번 슬롯부터 순서대로 앞으로 당겨 정렬합니다.
     /// </summary>
     public void ShiftPartyForward()
     {
@@ -130,7 +251,7 @@ public class PartyManager : MonoBehaviour
         for (int i = 0; i < partySlots.Length; i++)
         {
             Unit u = partySlots[i];
-            if (u != null && u.gameObject.activeInHierarchy && u.health > 0)
+            if (u != null && u.health > 0)
             {
                 compact[writeIdx++] = u;
             }
@@ -149,13 +270,13 @@ public class PartyManager : MonoBehaviour
 
         for (int i = 0; i < partySlots.Length; i++)
         {
-            if (partySlots[i] == null)
+            if (!IsSlotUnitAlive(partySlots[i]))
             {
-                return false; // 빈 슬롯이 있으므로 가득 차지 않음
+                return false; // 빈 슬롯 또는 사망 슬롯이 있으므로 가득 차지 않음
             }
         }
 
-        return true; // 4칸 모두 유닛이 채워짐
+        return true; // 4칸 모두 살아있는 유닛이 채워짐
     }
 
     /// <summary>
