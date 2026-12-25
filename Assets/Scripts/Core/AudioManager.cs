@@ -70,7 +70,8 @@ public class AudioManager : MonoBehaviour
         if (value > 0.0001f) prevMasterVolume = value; // 0이 아닐 때만 이전 값 저장
 
         float dB = Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20;
-        audioMixer.SetFloat("Master", dB);
+        if (audioMixer != null)
+            audioMixer.SetFloat("Master", dB);
         SaveAudioSetting(data => data.masterVolume = value);
     }
 
@@ -80,7 +81,8 @@ public class AudioManager : MonoBehaviour
         if (value > 0.0001f) prevBGMVolume = value;
 
         float dB = Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20;
-        audioMixer.SetFloat("BGM", dB);
+        if (audioMixer != null)
+            audioMixer.SetFloat("BGM", dB);
         SaveAudioSetting(data => data.bgmVolume = value);
     }
 
@@ -90,7 +92,8 @@ public class AudioManager : MonoBehaviour
         if (value > 0.0001f) prevSFXVolume = value;
 
         float dB = Mathf.Log10(Mathf.Clamp(value, 0.0001f, 1f)) * 20;
-        audioMixer.SetFloat("SFX", dB);
+        if (audioMixer != null)
+            audioMixer.SetFloat("SFX", dB);
         SaveAudioSetting(data => data.sfxVolume = value);
     }
 
@@ -125,7 +128,7 @@ public class AudioManager : MonoBehaviour
     }
     public void PlayMainBgm()
     {
-        if (bgmSource == null || battleBgm == null) return;
+        if (bgmSource == null || mainBgm == null) return;
         if (bgmSource.clip == mainBgm && bgmSource.isPlaying) return;
 
         bgmSource.clip = mainBgm;

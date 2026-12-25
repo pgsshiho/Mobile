@@ -24,7 +24,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 41015848047443968
-    m_Localized: "\uC804\uB825\uC774 \uB098\uAC04\uAC83 \uAC19\uB2E4"
+    m_Localized: The power seems to have gone out.
     m_Metadata:
       m_Items: []
   - m_Id: 42894728614084608
@@ -48,7 +48,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 43906713262718976
-    m_Localized: "\uB300\uC7A5\uAC04\uC5D0 \uC5B4\uC11C\uC624\uC2DC\uAC8C"
+    m_Localized: Welcome to the blacksmith.
     m_Metadata:
       m_Items: []
   - m_Id: 55514236658876416
@@ -598,6 +598,93 @@ MonoBehaviour:
       3 turns
 
       Removes debuffs'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000001
+    m_Localized: Would you like to watch the story?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000002
+    m_Localized: Watch Story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000003
+    m_Localized: Skip Story
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77154865583194112
+    m_Localized: "The year is 2096\u2014thirty years after the end of the world.\r\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77155002212646912
+    m_Localized: 'The world collapsed rapidly following an invasion by extraterrestrial
+      life, and the surviving remnants of humanity fled underground.
+
+'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77155163378778112
+    m_Localized: 'They also devise a plan to create an ultimate weapon, eliminate
+      the extraterrestrial creatures on the surface, and reclaim the Earth.
+
+'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 77155342047739904
+    m_Localized: "Eliminate and secure\u2014that is the top-priority objective assigned
+      to you.\r\n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000004
+    m_Localized: Select Difficulty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000005
+    m_Localized: Apocalypse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000006
+    m_Localized: Post-Apocalypse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000007
+    m_Localized: Extreme Apocalypse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000008
+    m_Localized: 'Easy · Enemy all stats 75%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000009
+    m_Localized: 'Normal · Enemy all stats 100% (Default)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000010
+    m_Localized: 'Hard · Enemy all stats 125%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000011
+    m_Localized: New Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000012
+    m_Localized: 'Chapter: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000013
+    m_Localized: Invincible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000014
+    m_Localized: Select Starting Ally
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000015
+    m_Localized: Apollo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 63500000000000016
+    m_Localized: Guardian
     m_Metadata:
       m_Items: []
   references:

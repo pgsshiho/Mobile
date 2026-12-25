@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -7,6 +8,7 @@ using UnityEngine.Localization;
 public class DialogueManager : MonoBehaviour
 {
     public static DialogueManager instance;
+    public static event Action<int> OnDialogueClosed;
 
     [Header("UI")]
     public GameObject dialoguePanel;
@@ -34,6 +36,9 @@ public class DialogueManager : MonoBehaviour
     private bool isTyping;
     private bool isLoading;
     private DialogueChoice[] pendingChoices;
+    private int activeDialogueStartId;
+
+    public int ActiveDialogueStartId => activeDialogueStartId;
 
     private void Awake()
     {
@@ -107,6 +112,7 @@ public class DialogueManager : MonoBehaviour
         if (typingCoroutine != null)
             StopCoroutine(typingCoroutine);
 
+        activeDialogueStartId++;
         pendingChoices = choices;
         cachedDialogueTexts = new[] { message };
         currentPage = 0;
@@ -129,6 +135,7 @@ public class DialogueManager : MonoBehaviour
             StopCoroutine(typingCoroutine);
         }
 
+        activeDialogueStartId++;
         typingCoroutine = StartCoroutine(PreloadAndStartDialogue(keys));
     }
 
@@ -144,13 +151,14 @@ public class DialogueManager : MonoBehaviour
 
         cachedDialogueTexts = new string[keys.Length];
 
-        // 1. 모든 키를 한번에 비동기로 로드
+        // 1. 모든 키를 로드 (이미 테이블이 프리로드된 경우 프레임 지연 없이 즉시 완료)
         for (int i = 0; i < keys.Length; i++)
         {
             LocalizedString localizedString = new LocalizedString(tableName, keys[i]);
             var handle = localizedString.GetLocalizedStringAsync();
 
-            yield return handle;
+            if (!handle.IsDone)
+                yield return handle;
 
             cachedDialogueTexts[i] = handle.Result;
         }
@@ -255,15 +263,37 @@ public class DialogueManager : MonoBehaviour
 
     private void SelectChoice(DialogueChoice choice)
     {
-        choice?.onSelected?.Invoke();
-        CloseDialogue();
+        int startIdBeforeInvoke = activeDialogueStartId;
 
-        if (RoomNavigationUI.instance != null)
-            RoomNavigationUI.instance.SetNavigationActive(true);
+        if (choiceController != null)
+            choiceController.HideChoices();
+
+        choice?.onSelected?.Invoke();
+
+        // 선택 콜백 내부에서 새 대화가 시작된 경우 방금 시작한 대화를 닫지 않는다.
+        if (activeDialogueStartId == startIdBeforeInvoke)
+        {
+            CloseDialogue();
+
+            if (RoomNavigationUI.instance != null)
+                RoomNavigationUI.instance.SetNavigationActive(true);
+        }
     }
 
     public void CloseDialogue()
     {
+        int closedDialogueId = activeDialogueStartId;
+        bool wasOpen = (dialoguePanel != null && dialoguePanel.activeSelf) ||
+                       cachedDialogueTexts != null ||
+                       isTyping ||
+                       isLoading;
+
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
+        }
+
         if (dialoguePanel != null)
             dialoguePanel.SetActive(false);
 
@@ -280,5 +310,8 @@ public class DialogueManager : MonoBehaviour
         // 대화 종료 시 카메라 포커스 아웃(FocusOut) 트리거
         FocusManager.RequestFocusOut?.Invoke();
         FocusManagerQuest.RequestFocusOut?.Invoke();
+
+        if (wasOpen)
+            OnDialogueClosed?.Invoke(closedDialogueId);
     }
 }
