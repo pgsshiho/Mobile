@@ -509,6 +509,12 @@ MonoBehaviour:
   Savefile2Chapter: {fileID: 597577299}
   Savefile3Chapter: {fileID: 2093541024}
   StartSFX: {fileID: 8300000, guid: 40c22032b4fb7dc419a5a5e0d11c94ec, type: 3}
+  difficultyPanel: {fileID: 0}
+  difficultyTitleText: {fileID: 0}
+  apocalypseButton: {fileID: 0}
+  postApocalypseButton: {fileID: 0}
+  extremeApocalypseButton: {fileID: 0}
+  difficultyCancelButton: {fileID: 0}
 --- !u!4 &92490436
 Transform:
   m_ObjectHideFlags: 0

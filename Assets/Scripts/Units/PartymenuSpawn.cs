@@ -1,4 +1,5 @@
 
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,6 +15,10 @@ public class PartymenuSpawn : MonoBehaviour
     public Transform[] PartySlotPosition = new Transform[4];
 
     private readonly Unit[] spawnedUnits = new Unit[4];
+
+    [Header("Spawn Animation")]
+    [SerializeField] private float spawnMoveDuration = 0.5f;
+    [SerializeField] private float spawnStartDistance = 10f;
 
     private void Awake()
     {
@@ -32,6 +37,7 @@ public class PartymenuSpawn : MonoBehaviour
     {
         activeSpawners.Remove(this);
     }
+
     /// <summary>파티 설정 패널 상태 변경 시 호출한다.</summary>
     public static void NotifyPanelState(GameObject panel)
     {
@@ -116,7 +122,7 @@ public class PartymenuSpawn : MonoBehaviour
         }
     }
 
-    /// <summary>일반 월드 오브젝트로 파티 유닛을 생성한다.</summary>
+    /// <summary>왼쪽에서 슬롯 방향으로 파티 유닛을 생성한다.</summary>
     public void PartySpawn()
     {
         ResolvePanelAndSlots();
@@ -139,42 +145,83 @@ public class PartymenuSpawn : MonoBehaviour
 
             Transform slot = PartySlotPosition[i];
 
-            // 슬롯의 위치와 회전을 기준으로 일반 오브젝트 생성
+            // 왼쪽 시작 위치 계산
+            Vector3 startPosition =
+                slot.position + Vector3.left * spawnStartDistance;
+
+            // 캐릭터 생성
             Unit spawned = Instantiate(
                 PartySlotUI[i],
-                slot.position,
+                startPosition,
                 slot.rotation
             );
 
             spawned.name = PartySlotUI[i].name;
-            spawned.transform.localScale = new Vector3(
-                1f,
-                1f,
-                1f
-            );
 
-            Debug.Log(
-                $"생성 직후: {spawned.name}, " +
-                $"활성 상태: {spawned.gameObject.activeSelf}"
-            );
+            spawned.transform.localScale = Vector3.one;
 
             spawned.gameObject.SetActive(true);
+
             spawnedUnits[i] = spawned;
+
+            Debug.Log(
+                $"생성: {spawned.name}, 시작 위치: {startPosition}"
+            );
+
+            // 슬롯까지 이동 시작
+            StartCoroutine(
+                MoveToSlot(spawned.transform, slot.position)
+            );
         }
+
         Debug.Log("[PartymenuSpawn] PartySpawn 메서드가 완료되었습니다.");
     }
+
+    /// <summary>캐릭터를 지정된 슬롯까지 부드럽게 이동시킨다.</summary>
+    private IEnumerator MoveToSlot(Transform unit, Vector3 target)
+    {
+        if (unit == null)
+            yield break;
+
+        Vector3 start = unit.position;
+        float elapsed = 0f;
+
+        while (elapsed < spawnMoveDuration)
+        {
+            if (unit == null)
+                yield break;
+
+            elapsed += Time.deltaTime;
+
+            float t = Mathf.Clamp01(
+                elapsed / spawnMoveDuration
+            );
+
+            // 부드러운 감속
+            t = Mathf.SmoothStep(0f, 1f, t);
+
+            unit.position = Vector3.Lerp(
+                start,
+                target,
+                t
+            );
+
+            yield return null;
+        }
+
+        if (unit != null)
+            unit.position = target;
+    }
+
     /// <summary>
-    /// 소환한 파티 유닛을 모두 회수합니다.
-    /// PartyManager의 파티 데이터는 유지합니다.
-    /// </summary>
-    /// <summary>
-    /// 씬에 등록된 모든 PartymenuSpawn의 소환 유닛을 FindObjectsByType 없이 회수합니다.
+    /// 씬에 등록된 모든 PartymenuSpawn의 소환 유닛을 회수한다.
     /// </summary>
     public static void RecallAllSpawnedUnits()
     {
         for (int i = activeSpawners.Count - 1; i >= 0; i--)
         {
             PartymenuSpawn spawner = activeSpawners[i];
+
             if (spawner == null)
             {
                 activeSpawners.RemoveAt(i);
@@ -191,6 +238,8 @@ public class PartymenuSpawn : MonoBehaviour
 
         Debug.Log("[PartymenuSpawn] 소환된 파티 유닛을 모두 회수했습니다.");
     }
+
+    /// <summary>소환된 모든 캐릭터를 삭제한다.</summary>
     private void ClearSpawnedUnits()
     {
         for (int i = 0; i < spawnedUnits.Length; i++)
