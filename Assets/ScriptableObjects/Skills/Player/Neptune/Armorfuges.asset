@@ -13,13 +13,15 @@ MonoBehaviour:
   m_Name: Armorfuges
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uC544\uBA38 \uD37C\uC9C0"
+  skillNameLocalizationKey: skill.name.83897783639542d49ae1d4cdcac157ed
   icon: {fileID: 4962578317884713911, guid: 2cb130118d9ec9b4b984907a9535fdf7, type: 3}
   description: "\uBC29\uC5B4\uB825 \uB300\uD3ED \uAC10\uC18C,\uACF5\uACA9\uB825 \uC99D\uAC00,\uC18D\uB3C4
     \uC99D\uAC00,\uCCB4\uB825 \uD68C\uBCF5\n"
+  descriptionLocalizationKey: skill.description.83897783639542d49ae1d4cdcac157ed
   targetType: 5
   maxTargetDistance: 2
-  minUserColumn: 0
-  maxUserColumn: 3
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 0
   hitBonus: 0
   soundEffect: {fileID: 0}

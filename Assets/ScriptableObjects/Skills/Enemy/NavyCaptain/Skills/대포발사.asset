@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 대포발사
+  m_Name: "\uB300\uD3EC\uBC1C\uC0AC"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 대포발사
+  skillName: "\uB300\uD3EC\uBC1C\uC0AC"
+  skillNameLocalizationKey: skill.name.ece7c8841f944cb58ac468ea830e0818
   icon: {fileID: 0}
-  description: 대포발사s
+  description: "\uB300\uD3EC\uBC1C\uC0ACs"
+  descriptionLocalizationKey: skill.description.ece7c8841f944cb58ac468ea830e0818
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 술 잔치
+  m_Name: "\uC220 \uC794\uCE58"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 술 잔치
+  skillName: "\uC220 \uC794\uCE58"
+  skillNameLocalizationKey: skill.name.5f82e633678748ab9a3798ef98b2a394
   icon: {fileID: 0}
-  description: 술 잔치s
+  description: "\uC220 \uC794\uCE58s"
+  descriptionLocalizationKey: skill.description.5f82e633678748ab9a3798ef98b2a394
   targetType: 6
   maxTargetDistance: 4
   allowedUserColumns: 

@@ -13,14 +13,16 @@ MonoBehaviour:
   m_Name: LimitBreak
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uB9AC\uBBF8\uD2B8 \uD574\uC81C"
+  skillNameLocalizationKey: skill.name.b87251c2c15c5ea499ed798eac6141b5
   icon: {fileID: 21300000, guid: befd3af0d60c65348a3a7aee48fcc4b1, type: 3}
   description: "\uCD9C\uB825 \uC81C\uD55C\uC744 \uD574\uC81C\uD558\uC5EC \uACF5\uACA9\uB825\uC744
     \uB300\uD3ED \uAC15\uD654\uD558\uC9C0\uB9CC \uBC18\uB3D9 \uD53C\uD574\uB97C \uBC1B\uC2B5\uB2C8\uB2E4."
+  descriptionLocalizationKey: skill.description.b87251c2c15c5ea499ed798eac6141b5
   targetType: 4
   maxTargetDistance: 2
-  minUserColumn: 0
-  maxUserColumn: 3
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 0
   hitBonus: 0
-  soundEffect: {fileID: 0}
+  soundEffect: {fileID: 8300000, guid: 70fc7eff42da0334c9f89c27d6f1c558, type: 3}
   skillLogic: {fileID: 11400000, guid: caf918f3bf9728a43ae4cc8e17e3fd02, type: 2}

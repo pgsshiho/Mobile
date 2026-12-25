@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 땅에 숨기
+  m_Name: "\uB545\uC5D0 \uC228\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 땅에 숨기
+  skillName: "\uB545\uC5D0 \uC228\uAE30"
+  skillNameLocalizationKey: skill.name.799841e2c92c20e498e5fe9a02a77aac
   icon: {fileID: 0}
-  description: 땅에 숨기s
+  description: "\uB545\uC5D0 \uC228\uAE30s"
+  descriptionLocalizationKey: skill.description.799841e2c92c20e498e5fe9a02a77aac
   targetType: 4
   maxTargetDistance: 4
   allowedUserColumns: 

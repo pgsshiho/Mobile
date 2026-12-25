@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 촉수 휩쓸기
+  m_Name: "\uCD09\uC218 \uD729\uC4F8\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 촉수 휩쓸기
+  skillName: "\uCD09\uC218 \uD729\uC4F8\uAE30"
+  skillNameLocalizationKey: skill.name.5bfe1dd97c3d44faaa6f7870812b99bb
   icon: {fileID: 0}
-  description: 촉수 휩쓸기s
+  description: "\uCD09\uC218 \uD729\uC4F8\uAE30s"
+  descriptionLocalizationKey: skill.description.5bfe1dd97c3d44faaa6f7870812b99bb
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

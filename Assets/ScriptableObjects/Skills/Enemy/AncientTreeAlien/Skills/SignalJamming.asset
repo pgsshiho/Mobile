@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 전파차단
+  m_Name: "\uC804\uD30C\uCC28\uB2E8"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 전파차단
+  skillName: "\uC804\uD30C\uCC28\uB2E8"
+  skillNameLocalizationKey: skill.name.f726e2d725824276b9ec73a5818c6f64
   icon: {fileID: 0}
-  description: 전파차단s
+  description: "\uC804\uD30C\uCC28\uB2E8s"
+  descriptionLocalizationKey: skill.description.f726e2d725824276b9ec73a5818c6f64
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

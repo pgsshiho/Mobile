@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 점액 분비
+  m_Name: "\uC810\uC561 \uBD84\uBE44"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 점액 분비
+  skillName: "\uC810\uC561 \uBD84\uBE44"
+  skillNameLocalizationKey: skill.name.c0c329eeee5447f7b455dadd9096d18c
   icon: {fileID: 0}
-  description: 점액 분비s
+  description: "\uC810\uC561 \uBD84\uBE44s"
+  descriptionLocalizationKey: skill.description.c0c329eeee5447f7b455dadd9096d18c
   targetType: 4
   maxTargetDistance: 4
   allowedUserColumns: 

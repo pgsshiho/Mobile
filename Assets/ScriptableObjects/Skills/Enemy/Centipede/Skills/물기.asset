@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 물기
+  m_Name: "\uBB3C\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 물기
+  skillName: "\uBB3C\uAE30"
+  skillNameLocalizationKey: skill.name.e892073497604807a81d5b4b3ed59cf9
   icon: {fileID: 0}
-  description: 물기s
+  description: "\uBB3C\uAE30s"
+  descriptionLocalizationKey: skill.description.e892073497604807a81d5b4b3ed59cf9
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

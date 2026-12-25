@@ -61,6 +61,29 @@ public static class LocalizationManager
     }
 
     /// <summary>
+    /// 키가 존재할 때만 번역문을 반환합니다. UI의 안전한 원문 폴백에 사용하며,
+    /// 누락된 키로 로그가 반복 출력되는 것을 막습니다.
+    /// </summary>
+    public static bool TryGetLocalizedString(string key, out string localized)
+    {
+        localized = key;
+
+        if (string.IsNullOrEmpty(key))
+            return false;
+
+        StringTable table = GetActiveStringTable();
+        if (table == null)
+            return false;
+
+        StringTableEntry entry = table.GetEntry(key);
+        if (entry == null)
+            return false;
+
+        localized = entry.GetLocalizedString();
+        return true;
+    }
+
+    /// <summary>
     /// 문자열을 Localization Table의 Key로 사용해 번역된 문자열을 반환한다.
     /// </summary>
     public static string GetLocalizedString(string key)

@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 존재 오염
+  m_Name: "\uC874\uC7AC \uC624\uC5FC"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 존재 오염
+  skillName: "\uC874\uC7AC \uC624\uC5FC"
+  skillNameLocalizationKey: skill.name.13aa1a8ef3e24149adb970d2d4ff3241
   icon: {fileID: 0}
-  description: 존재 오염s
+  description: "\uC874\uC7AC \uC624\uC5FCs"
+  descriptionLocalizationKey: skill.description.13aa1a8ef3e24149adb970d2d4ff3241
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

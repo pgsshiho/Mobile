@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 꼬리치기
+  m_Name: "\uAF2C\uB9AC\uCE58\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 꼬리치기
+  skillName: "\uAF2C\uB9AC\uCE58\uAE30"
+  skillNameLocalizationKey: skill.name.316ed43af68b4857ac03a04509498723
   icon: {fileID: 0}
-  description: 꼬리치기s
+  description: "\uAF2C\uB9AC\uCE58\uAE30s"
+  descriptionLocalizationKey: skill.description.316ed43af68b4857ac03a04509498723
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

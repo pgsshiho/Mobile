@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 협공
+  m_Name: "\uD611\uACF5"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 협공
+  skillName: "\uD611\uACF5"
+  skillNameLocalizationKey: skill.name.abc742faac9c40549d3daa1cac5be284
   icon: {fileID: 0}
-  description: 협공s
+  description: "\uD611\uACF5s"
+  descriptionLocalizationKey: skill.description.abc742faac9c40549d3daa1cac5be284
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

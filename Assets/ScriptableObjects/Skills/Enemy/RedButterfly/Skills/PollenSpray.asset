@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 꽃가루 뿌리기
+  m_Name: "\uAF43\uAC00\uB8E8 \uBFCC\uB9AC\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 꽃가루 뿌리기
+  skillName: "\uAF43\uAC00\uB8E8 \uBFCC\uB9AC\uAE30"
+  skillNameLocalizationKey: skill.name.7b120bb98d00499e9a83a16a91f95078
   icon: {fileID: 0}
-  description: 꽃가루 뿌리기s
+  description: "\uAF43\uAC00\uB8E8 \uBFCC\uB9AC\uAE30s"
+  descriptionLocalizationKey: skill.description.7b120bb98d00499e9a83a16a91f95078
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 촉수 강타
+  m_Name: "\uCD09\uC218 \uAC15\uD0C0"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 촉수 강타
+  skillName: "\uCD09\uC218 \uAC15\uD0C0"
+  skillNameLocalizationKey: skill.name.6f83764d3662422ba64332ae7f852c1d
   icon: {fileID: 0}
-  description: 촉수 강타s
+  description: "\uCD09\uC218 \uAC15\uD0C0s"
+  descriptionLocalizationKey: skill.description.6f83764d3662422ba64332ae7f852c1d
   targetType: 1
   maxTargetDistance: 4
   allowedUserColumns: 

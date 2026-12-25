@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: PiercingShot
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uAD00\uD1B5 \uC0AC\uACA9"
-  icon: {fileID: 0}
+  skillNameLocalizationKey: skill.name.0e613b913e187634d985604e030c147f
+  icon: {fileID: 21300000, guid: cb24d907e8388b24dbf990ab9c27cfa8, type: 3}
   description: "\uBC29\uC5B4\uB825\uC744 \uBB34\uC2DC\uD558\uACE0 \uC804/\uD6C4\uC5F4
     \uC801\uC744 \uAD00\uD1B5 \uD0C0\uACA9\uD569\uB2C8\uB2E4."
+  descriptionLocalizationKey: skill.description.0e613b913e187634d985604e030c147f
   targetType: 1
+  maxTargetDistance: 2
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 16
   hitBonus: 5
   soundEffect: {fileID: 0}

@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: WeakAttacks
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: WeakAttack
+  skillNameLocalizationKey: skill.name.bec1e741eac566b489b8ef6242fb2958
   icon: {fileID: 21300000, guid: ad5d0d9f34ffdea499ca07c43c01a70e, type: 3}
   description: WeakAttacks
+  descriptionLocalizationKey: skill.description.bec1e741eac566b489b8ef6242fb2958
   targetType: 0
   maxTargetDistance: 3
   allowedUserColumns: 0000000001000000

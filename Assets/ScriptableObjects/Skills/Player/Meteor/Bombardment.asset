@@ -13,15 +13,17 @@ MonoBehaviour:
   m_Name: Bombardment
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uD3EC\uACA9"
+  skillNameLocalizationKey: skill.name.96b1871577b574c489c6b7e61a7ed619
   icon: {fileID: 21300000, guid: b78094454bdf2b445b836d1dd945160a, type: 3}
   description: "\uB2E8\uC77C \uB300\uC0C1\uC5D0\uAC8C \uCD08\uACE0\uD654\uB825 \uD3EC\uD0C4\uC744
     \uBC1C\uC0AC\uD558\uC5EC \uB9C9\uB300\uD55C \uD53C\uD574\uB97C \uC785\uD799\uB2C8\uB2E4.
     (4\uC5F4 \uAD8C\uC7A5)"
+  descriptionLocalizationKey: skill.description.96b1871577b574c489c6b7e61a7ed619
   targetType: 0
   maxTargetDistance: 2
   allowedUserColumns: 0200000003000000
   allowedTargetColumns: 010000000200000003000000
   power: 40
   hitBonus: 30
-  soundEffect: {fileID: 0}
+  soundEffect: {fileID: 8300000, guid: 8f52487f45c38404ea00515045de00c5, type: 3}
   skillLogic: {fileID: 11400000, guid: 6b15122bf85a8a24ab312331548081c3, type: 2}

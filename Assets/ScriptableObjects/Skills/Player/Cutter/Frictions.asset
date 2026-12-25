@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Frictions
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: Friction
+  skillNameLocalizationKey: skill.name.775759c09cb1f814f82bfaa03172fc6b
   icon: {fileID: 21300000, guid: 45cb1fb6e1ffeb646be9d12cf59a80f4, type: 3}
   description: Frictions
+  descriptionLocalizationKey: skill.description.775759c09cb1f814f82bfaa03172fc6b
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 0000000001000000

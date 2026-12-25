@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 뜯어먹기
+  m_Name: "\uB72F\uC5B4\uBA39\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 뜯어먹기
+  skillName: "\uB72F\uC5B4\uBA39\uAE30"
+  skillNameLocalizationKey: skill.name.d3d5725e2bd64bd0bee3f1bef5a9d298
   icon: {fileID: 0}
-  description: 뜯어먹기s
+  description: "\uB72F\uC5B4\uBA39\uAE30s"
+  descriptionLocalizationKey: skill.description.d3d5725e2bd64bd0bee3f1bef5a9d298
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

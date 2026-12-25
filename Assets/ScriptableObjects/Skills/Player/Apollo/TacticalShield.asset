@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: TacticalShield
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uC804\uC220 \uBC29\uD328"
-  icon: {fileID: 0}
+  skillNameLocalizationKey: skill.name.ced4b82024b0e094c8a030ef9a4ea51b
+  icon: {fileID: -1420558415, guid: 11914e7c1a7fcfe4a87b8cf6576dce26, type: 3}
   description: "\uC804\uC220 \uBC29\uD328\uB97C \uC804\uAC1C\uD558\uC5EC \uC790\uC2E0\uC758
     \uBC29\uC5B4\uB825\uC744 \uC99D\uAC00\uC2DC\uD0B5\uB2C8\uB2E4."
+  descriptionLocalizationKey: skill.description.ced4b82024b0e094c8a030ef9a4ea51b
   targetType: 4
+  maxTargetDistance: 2
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 0
   hitBonus: 0
   soundEffect: {fileID: 0}

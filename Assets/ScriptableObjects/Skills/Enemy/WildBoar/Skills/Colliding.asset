@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 부딪치기
+  m_Name: "\uBD80\uB52A\uCE58\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 부딪치기
+  skillName: "\uBD80\uB52A\uCE58\uAE30"
+  skillNameLocalizationKey: skill.name.7d9b256212edee145b856f2c7042d12a
   icon: {fileID: 0}
-  description: 부딪치기s
+  description: "\uBD80\uB52A\uCE58\uAE30s"
+  descriptionLocalizationKey: skill.description.7d9b256212edee145b856f2c7042d12a
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

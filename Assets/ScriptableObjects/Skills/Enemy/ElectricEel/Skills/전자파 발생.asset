@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 전자파 발생
+  m_Name: "\uC804\uC790\uD30C \uBC1C\uC0DD"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 전자파 발생
+  skillName: "\uC804\uC790\uD30C \uBC1C\uC0DD"
+  skillNameLocalizationKey: skill.name.4c4a81d4eaf8446185efbc9a5edba0dc
   icon: {fileID: 0}
-  description: 전자파 발생s
+  description: "\uC804\uC790\uD30C \uBC1C\uC0DDs"
+  descriptionLocalizationKey: skill.description.4c4a81d4eaf8446185efbc9a5edba0dc
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

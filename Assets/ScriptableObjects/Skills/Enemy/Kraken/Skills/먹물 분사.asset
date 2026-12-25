@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 먹물 분사
+  m_Name: "\uBA39\uBB3C \uBD84\uC0AC"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 먹물 분사
+  skillName: "\uBA39\uBB3C \uBD84\uC0AC"
+  skillNameLocalizationKey: skill.name.250ba33c3b92430e8927ccecfdc5aa02
   icon: {fileID: 0}
-  description: 먹물 분사s
+  description: "\uBA39\uBB3C \uBD84\uC0ACs"
+  descriptionLocalizationKey: skill.description.250ba33c3b92430e8927ccecfdc5aa02
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

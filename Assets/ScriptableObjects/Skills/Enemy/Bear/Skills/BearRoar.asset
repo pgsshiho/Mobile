@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 소리치기
+  m_Name: "\uC18C\uB9AC\uCE58\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 소리치기
+  skillName: "\uC18C\uB9AC\uCE58\uAE30"
+  skillNameLocalizationKey: skill.name.932b937352574926b9a838b9647caae8
   icon: {fileID: 0}
-  description: 소리치기s
+  description: "\uC18C\uB9AC\uCE58\uAE30s"
+  descriptionLocalizationKey: skill.description.932b937352574926b9a838b9647caae8
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

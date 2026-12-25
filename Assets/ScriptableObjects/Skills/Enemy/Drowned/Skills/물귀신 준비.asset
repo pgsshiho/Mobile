@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 물귀신 준비
+  m_Name: "\uBB3C\uADC0\uC2E0 \uC900\uBE44"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 물귀신 준비
+  skillName: "\uBB3C\uADC0\uC2E0 \uC900\uBE44"
+  skillNameLocalizationKey: skill.name.dd80942823f048fa8b2b9a8159eeebff
   icon: {fileID: 0}
-  description: 물귀신 준비s
+  description: "\uBB3C\uADC0\uC2E0 \uC900\uBE44s"
+  descriptionLocalizationKey: skill.description.dd80942823f048fa8b2b9a8159eeebff
   targetType: 4
   maxTargetDistance: 4
   allowedUserColumns: 

@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 껍질방패
+  m_Name: "\uAECD\uC9C8\uBC29\uD328"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 껍질방패
+  skillName: "\uAECD\uC9C8\uBC29\uD328"
+  skillNameLocalizationKey: skill.name.b2cd118ed91f4bba845bf32a56805daa
   icon: {fileID: 0}
-  description: 껍질방패s
+  description: "\uAECD\uC9C8\uBC29\uD328s"
+  descriptionLocalizationKey: skill.description.b2cd118ed91f4bba845bf32a56805daa
   targetType: 4
   maxTargetDistance: 4
   allowedUserColumns: 

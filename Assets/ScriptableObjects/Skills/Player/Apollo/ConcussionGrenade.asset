@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: ConcussionGrenade
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uCDA9\uACA9 \uC720\uD0C4"
-  icon: {fileID: 0}
+  skillNameLocalizationKey: skill.name.ddc2c4b91433c0749956f8c5a42e9492
+  icon: {fileID: -1966434827, guid: 11914e7c1a7fcfe4a87b8cf6576dce26, type: 3}
   description: "\uB2E8\uC77C \uC801\uC5D0\uAC8C \uCDA9\uACA9 \uC720\uD0C4\uC744 \uBC1C\uC0AC\uD558\uC5EC
     \uD53C\uD574\uB97C \uC8FC\uACE0 1\uCE78 \uBC00\uCCD0\uB0C5\uB2C8\uB2E4."
+  descriptionLocalizationKey: skill.description.ddc2c4b91433c0749956f8c5a42e9492
   targetType: 0
+  maxTargetDistance: 2
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 14
   hitBonus: 0
   soundEffect: {fileID: 0}

@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using UnityEngine.Localization.Settings;
 using System.Collections;
 using UnityEngine.Rendering;
 using UnityEngine.EventSystems;
@@ -218,7 +217,7 @@ public class BattleManager : MonoBehaviour
     // Battle EX UI
     // =========================================================
 
-    public async void ShowBattleUIEX(int index)
+    public void ShowBattleUIEX(int index)
     {
         HideBattleUIEX();
 
@@ -268,37 +267,9 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        // -----------------------------------------------------
-        // SkillData.description을 Localization Key로 사용
-        // -----------------------------------------------------
-
-        if (string.IsNullOrEmpty(skill.description))
-        {
-            text.text = "";
-            return;
-        }
-
-        try
-        {
-            var localizedDescription =
-                await LocalizationSettings.StringDatabase
-                    .GetLocalizedStringAsync(
-                        "En",
-                        skill.description
-                    )
-                    .Task;
-
-            text.text = localizedDescription;
-        }
-        catch (System.Exception e)
-        {
-            Debug.LogWarning(
-                $"[BattleManager] Localization 실패 : {skill.description}\n{e}"
-            );
-
-            // Localization 실패 시 원본 문자열 표시
-            text.text = skill.description;
-        }
+        // 길게 누르기 설명은 SkillData의 전용 번역 키를 사용한다.
+        // 기존 에셋은 키가 비어 있어도 description을 안전한 표시용 문구로 사용한다.
+        text.text = skill.GetLocalizedDescription();
     }
 
 
@@ -893,7 +864,7 @@ public class BattleManager : MonoBehaviour
                 if (cached.label != null)
                 {
                     cached.label.text =
-                        skill.skillName;
+                        skill.GetLocalizedName();
                 }
 
                 // 스킬 아이콘
@@ -1160,7 +1131,7 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
-        SKillname(LocalizationManager.GetLocalizedString(selectedSkill.skillName));
+        SKillname(selectedSkill.GetLocalizedName());
 
         if (!CanUseSkillAtCurrentColumn(
             player,

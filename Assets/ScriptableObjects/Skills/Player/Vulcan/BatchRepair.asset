@@ -13,9 +13,14 @@ MonoBehaviour:
   m_Name: BatchRepair
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uC77C\uAD04 \uC218\uB9AC"
-  icon: {fileID: 0}
+  skillNameLocalizationKey: skill.name.5434df7e2f5cdcb4390bd85d98fe2351
+  icon: {fileID: 21300000, guid: 1a7dc1680f17aa84fb183866531499ae, type: 3}
   description: "\uC804\uCCB4 \uC544\uAD70\uC758 \uCCB4\uB825\uC744 \uC77C\uAD04 \uC218\uB9AC\uD569\uB2C8\uB2E4."
+  descriptionLocalizationKey: skill.description.5434df7e2f5cdcb4390bd85d98fe2351
   targetType: 6
+  maxTargetDistance: 2
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 0
   hitBonus: 0
   soundEffect: {fileID: 0}
