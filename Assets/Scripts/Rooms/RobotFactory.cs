@@ -43,41 +43,41 @@ public class Robot
 
     public void OnEnable()
     {
+        PartyManager.OnPartyChanged -= RefreshRobotVisibility;
+        PartyManager.OnPartyChanged += RefreshRobotVisibility;
         RefreshRobotVisibility();
         FocusManager.RequestFocusOut += FocusOut;
     }
 
     public void OnDisable()
     {
+        PartyManager.OnPartyChanged -= RefreshRobotVisibility;
         FocusManager.RequestFocusOut -= FocusOut;
     }
 
     /// <summary>
-    /// 이미 파티에 소속된 로봇은 공장에서 숨김 처리합니다.
+    /// 현재 파티에 살아있는 로봇은 숨기고, 사망/제거되어 파티에 없는 로봇은 다시 영입 가능하도록 표시합니다.
     /// </summary>
     public void RefreshRobotVisibility()
     {
-        if (Robots == null || PartyManager.instance == null || PartyManager.instance.partySlots == null) return;
+        if (PartyManager.instance == null)
+            return;
 
-        foreach (Unit robot in Robots)
+        if (Robots != null)
         {
-            if (robot == null) continue;
-
-            bool isInParty = false;
-            foreach (Unit party in PartyManager.instance.partySlots)
+            foreach (Unit robot in Robots)
             {
-                if (party == robot || (party != null && party.name.Replace("(Clone)", "").Trim() == robot.name.Replace("(Clone)", "").Trim()))
-                {
-                    isInParty = true;
-                    break;
-                }
-            }
+                if (robot == null || !robot.gameObject.scene.IsValid())
+                    continue;
 
-            if (isInParty)
-            {
-                robot.gameObject.SetActive(false);
+                bool isInParty = PartyManager.instance.HasUnit(robot);
+                robot.gameObject.SetActive(!isInParty);
             }
         }
+
+        Room parentRoom = GetComponentInParent<Room>(true);
+        Transform searchRoot = parentRoom != null ? parentRoom.transform : transform.root;
+        FactoryAddUnit.RefreshAllInHierarchy(searchRoot);
     }
 
     public void OnPointerClick(PointerEventData eventData)

@@ -210,14 +210,7 @@ public class BlackMarket : MonoBehaviour
             PartyManager.instance.RecallParty();
         }
 
-        PartymenuSpawn[] spawners =
-            FindObjectsByType<PartymenuSpawn>();
-
-        foreach (PartymenuSpawn spawner in spawners)
-        {
-            if (spawner != null)
-                spawner.RecallSpawnedUnits();
-        }
+        PartymenuSpawn.RecallAllSpawnedUnits();
 
         Debug.Log("[BlackMarket] 수리용 파티 유닛 회수 완료");
     }
