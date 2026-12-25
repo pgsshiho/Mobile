@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: Lockdown
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uAC15\uC81C \uACE0\uC815"
-  icon: {fileID: 0}
+  skillNameLocalizationKey: skill.name.87c56962af353284baff451d55bf0949
+  icon: {fileID: 21300000, guid: a3300cbd8ed49aa43b069587639ffbea, type: 3}
   description: "\uB2E4\uC74C \uD134\uC744 \uB118\uAE30\uB294 \uB300\uC2E0 \uCD5C\uB300
     \uCCB4\uB825\uC758 30%\uB97C \uC989\uC2DC \uD68C\uBCF5\uD569\uB2C8\uB2E4."
+  descriptionLocalizationKey: skill.description.87c56962af353284baff451d55bf0949
   targetType: 4
+  maxTargetDistance: 2
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 0
   hitBonus: 0
   soundEffect: {fileID: 0}

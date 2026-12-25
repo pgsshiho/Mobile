@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 늘어나기
+  m_Name: "\uB298\uC5B4\uB098\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 늘어나기
+  skillName: "\uB298\uC5B4\uB098\uAE30"
+  skillNameLocalizationKey: skill.name.0b47bedac4dc47419503da96933a74c7
   icon: {fileID: 0}
-  description: 늘어나기s
+  description: "\uB298\uC5B4\uB098\uAE30s"
+  descriptionLocalizationKey: skill.description.0b47bedac4dc47419503da96933a74c7
   targetType: 4
   maxTargetDistance: 4
   allowedUserColumns: 

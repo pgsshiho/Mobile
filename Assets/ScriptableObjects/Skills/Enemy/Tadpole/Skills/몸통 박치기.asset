@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 몸통 박치기
+  m_Name: "\uBAB8\uD1B5 \uBC15\uCE58\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 몸통 박치기
+  skillName: "\uBAB8\uD1B5 \uBC15\uCE58\uAE30"
+  skillNameLocalizationKey: skill.name.4387474cc4364b55af8a07681633ed5d
   icon: {fileID: 0}
-  description: 몸통 박치기s
+  description: "\uBAB8\uD1B5 \uBC15\uCE58\uAE30s"
+  descriptionLocalizationKey: skill.description.4387474cc4364b55af8a07681633ed5d
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

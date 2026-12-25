@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 재장전
+  m_Name: "\uC7AC\uC7A5\uC804"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 재장전
+  skillName: "\uC7AC\uC7A5\uC804"
+  skillNameLocalizationKey: skill.name.321ebe59832943a19e367a414042226f
   icon: {fileID: 0}
-  description: 재장전s
+  description: "\uC7AC\uC7A5\uC804s"
+  descriptionLocalizationKey: skill.description.321ebe59832943a19e367a414042226f
   targetType: 4
   maxTargetDistance: 4
   allowedUserColumns: 

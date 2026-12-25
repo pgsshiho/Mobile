@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 거미줄치기
+  m_Name: "\uAC70\uBBF8\uC904\uCE58\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 거미줄치기
+  skillName: "\uAC70\uBBF8\uC904\uCE58\uAE30"
+  skillNameLocalizationKey: skill.name.07a8bd90e118407ba947b655c23f70fd
   icon: {fileID: 0}
-  description: 거미줄치기s
+  description: "\uAC70\uBBF8\uC904\uCE58\uAE30s"
+  descriptionLocalizationKey: skill.description.07a8bd90e118407ba947b655c23f70fd
   targetType: 4
   maxTargetDistance: 4
   allowedUserColumns: 

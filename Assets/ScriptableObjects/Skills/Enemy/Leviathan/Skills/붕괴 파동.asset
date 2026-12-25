@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 붕괴 파동
+  m_Name: "\uBD95\uAD34 \uD30C\uB3D9"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 붕괴 파동
+  skillName: "\uBD95\uAD34 \uD30C\uB3D9"
+  skillNameLocalizationKey: skill.name.8af0e94791ab4176a47353ad2fe3bdbc
   icon: {fileID: 0}
-  description: 붕괴 파동s
+  description: "\uBD95\uAD34 \uD30C\uB3D9s"
+  descriptionLocalizationKey: skill.description.8af0e94791ab4176a47353ad2fe3bdbc
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

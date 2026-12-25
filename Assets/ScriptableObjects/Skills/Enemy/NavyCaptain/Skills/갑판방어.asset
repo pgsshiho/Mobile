@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 갑판방어
+  m_Name: "\uAC11\uD310\uBC29\uC5B4"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 갑판방어
+  skillName: "\uAC11\uD310\uBC29\uC5B4"
+  skillNameLocalizationKey: skill.name.113ba8a2ba414713928f016b5dd9676a
   icon: {fileID: 0}
-  description: 갑판방어s
+  description: "\uAC11\uD310\uBC29\uC5B4s"
+  descriptionLocalizationKey: skill.description.113ba8a2ba414713928f016b5dd9676a
   targetType: 6
   maxTargetDistance: 4
   allowedUserColumns: 

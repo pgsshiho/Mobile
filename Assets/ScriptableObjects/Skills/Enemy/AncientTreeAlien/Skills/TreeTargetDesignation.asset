@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 타겟지정
+  m_Name: "\uD0C0\uAC9F\uC9C0\uC815"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 타겟지정
+  skillName: "\uD0C0\uAC9F\uC9C0\uC815"
+  skillNameLocalizationKey: skill.name.f8368a9664d64935b8bba9e0b5935927
   icon: {fileID: 0}
-  description: 타겟지정s
+  description: "\uD0C0\uAC9F\uC9C0\uC815s"
+  descriptionLocalizationKey: skill.description.f8368a9664d64935b8bba9e0b5935927
   targetType: 1
   maxTargetDistance: 4
   allowedUserColumns: 

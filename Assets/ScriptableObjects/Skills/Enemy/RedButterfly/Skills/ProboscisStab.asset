@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 주둥이 찌르기
+  m_Name: "\uC8FC\uB465\uC774 \uCC0C\uB974\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 주둥이 찌르기
+  skillName: "\uC8FC\uB465\uC774 \uCC0C\uB974\uAE30"
+  skillNameLocalizationKey: skill.name.1fce7defa44448a8863da7fc05a08f9a
   icon: {fileID: 0}
-  description: 주둥이 찌르기s
+  description: "\uC8FC\uB465\uC774 \uCC0C\uB974\uAE30s"
+  descriptionLocalizationKey: skill.description.1fce7defa44448a8863da7fc05a08f9a
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

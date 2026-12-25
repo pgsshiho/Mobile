@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 조갯물 뱉기
+  m_Name: "\uC870\uAC2F\uBB3C \uBC49\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 조갯물 뱉기
+  skillName: "\uC870\uAC2F\uBB3C \uBC49\uAE30"
+  skillNameLocalizationKey: skill.name.022871fe33cb4f60b9a44e7712f80122
   icon: {fileID: 0}
-  description: 조갯물 뱉기s
+  description: "\uC870\uAC2F\uBB3C \uBC49\uAE30s"
+  descriptionLocalizationKey: skill.description.022871fe33cb4f60b9a44e7712f80122
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

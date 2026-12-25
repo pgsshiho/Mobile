@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Overcharges
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: Overcharge
+  skillNameLocalizationKey: skill.name.c1b273c9a238b08448dd9c5a8f4cf994
   icon: {fileID: 21300000, guid: dcc94e457fcb7bb41b8769f2a4a40fb0, type: 3}
   description: Overcharges
+  descriptionLocalizationKey: skill.description.c1b273c9a238b08448dd9c5a8f4cf994
   targetType: 4
   maxTargetDistance: 1
   allowedUserColumns: 00000000010000000200000003000000

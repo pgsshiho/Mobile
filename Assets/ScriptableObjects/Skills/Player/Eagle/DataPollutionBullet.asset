@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: DataPollutionBullet
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uB370\uC774\uD130 \uC624\uC5FC\uD0C4"
-  icon: {fileID: 0}
+  skillNameLocalizationKey: skill.name.9c26df6d87e363b4cb05c3ffb11cc7c5
+  icon: {fileID: 21300000, guid: f5f5f1589b778b74caa02438a7490484, type: 3}
   description: "\uC801\uC758 \uC2DC\uC2A4\uD15C\uC744 \uC624\uC5FC\uC2DC\uCF1C \uBB34\uC7A5
     \uC624\uC5FC \uC0C1\uD0DC\uB97C \uC720\uBC1C\uD569\uB2C8\uB2E4."
+  descriptionLocalizationKey: skill.description.9c26df6d87e363b4cb05c3ffb11cc7c5
   targetType: 0
+  maxTargetDistance: 2
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 12
   hitBonus: 0
   soundEffect: {fileID: 0}

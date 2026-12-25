@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 양분흡수
+  m_Name: "\uC591\uBD84\uD761\uC218"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 양분흡수
+  skillName: "\uC591\uBD84\uD761\uC218"
+  skillNameLocalizationKey: skill.name.b973019ad5624c79883d42f0d2cfed04
   icon: {fileID: 0}
-  description: 양분흡수s
+  description: "\uC591\uBD84\uD761\uC218s"
+  descriptionLocalizationKey: skill.description.b973019ad5624c79883d42f0d2cfed04
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

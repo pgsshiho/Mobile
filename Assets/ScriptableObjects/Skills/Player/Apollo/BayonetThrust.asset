@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: BayonetThrust
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uCD1D\uAC80\uC220"
-  icon: {fileID: 0}
+  skillNameLocalizationKey: skill.name.f8dea72e5bbf6b840bedba42cd7c24a5
+  icon: {fileID: -1288648686, guid: 11914e7c1a7fcfe4a87b8cf6576dce26, type: 3}
   description: "\uB2E8\uC77C \uC801\uC744 \uCD1D\uAC80\uC73C\uB85C \uCC14\uB7EC \uD53C\uD574\uB97C
     \uC785\uD788\uACE0 \uCD9C\uD608\uC744 \uC720\uBC1C\uD569\uB2C8\uB2E4. (1\uC5F4)"
+  descriptionLocalizationKey: skill.description.f8dea72e5bbf6b840bedba42cd7c24a5
   targetType: 0
+  maxTargetDistance: 2
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 16
   hitBonus: 5
   soundEffect: {fileID: 0}

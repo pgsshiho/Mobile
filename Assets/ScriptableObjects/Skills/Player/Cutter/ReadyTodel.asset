@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: ReadyTodel
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: ReadyToEleminate
+  skillNameLocalizationKey: skill.name.09bdbd6e8827ae04b8eb0915a4bde8ac
   icon: {fileID: 21300000, guid: af6bf4921887d6241a71ff7de75a84e1, type: 3}
   description: ReadyToEleminates
+  descriptionLocalizationKey: skill.description.09bdbd6e8827ae04b8eb0915a4bde8ac
   targetType: 4
   maxTargetDistance: 3
   allowedUserColumns: 00000000010000000200000003000000

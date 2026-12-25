@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 휘어감기
+  m_Name: "\uD718\uC5B4\uAC10\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 휘어감기
+  skillName: "\uD718\uC5B4\uAC10\uAE30"
+  skillNameLocalizationKey: skill.name.542c7284606e4446aef2e0545536381d
   icon: {fileID: 0}
-  description: 휘어감기s
+  description: "\uD718\uC5B4\uAC10\uAE30s"
+  descriptionLocalizationKey: skill.description.542c7284606e4446aef2e0545536381d
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

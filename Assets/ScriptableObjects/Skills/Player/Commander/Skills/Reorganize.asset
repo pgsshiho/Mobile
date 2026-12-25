@@ -13,13 +13,15 @@ MonoBehaviour:
   m_Name: Reorganize
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: Reorganization
+  skillNameLocalizationKey: skill.name.0329b61d63682af448bb876cc0a3d1d4
   icon: {fileID: 21300000, guid: 657b336567954c5449e9ce1cc957e433, type: 3}
   description: Reorganizations
+  descriptionLocalizationKey: skill.description.0329b61d63682af448bb876cc0a3d1d4
   targetType: 5
   maxTargetDistance: 2
-  minUserColumn: 0
-  maxUserColumn: 3
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 0
   hitBonus: 0
-  soundEffect: {fileID: 0}
+  soundEffect: {fileID: 8300000, guid: 61508571a45e6e240b454b562d86e299, type: 3}
   skillLogic: {fileID: 11400000, guid: cc6e1c070dd51ee4e9973c12a37cbbda, type: 2}

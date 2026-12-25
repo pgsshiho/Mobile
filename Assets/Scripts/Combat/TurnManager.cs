@@ -69,9 +69,21 @@ public class TurnManager : MonoBehaviour
         if (battleEnded)
             return;
 
+        // 현재 행동 중인 유닛이 지속 피해/반동 등으로 사망할 수 있다.
+        // 기존에는 목록에서만 제거되어 currentUnit이 죽은 유닛을 계속 가리키고
+        // 이후 StartTurn이 호출되지 않아 전투 UI가 사라진 채 멈췄다.
+        bool wasCurrentUnit = currentUnit == unit;
+
         RemoveUnit(unit);
 
-        CheckBattleEnd();
+        if (CheckBattleEnd())
+            return;
+
+        if (wasCurrentUnit)
+        {
+            currentUnit = null;
+            EndTurn();
+        }
     }
     public void StartTurn()
     {
@@ -92,9 +104,11 @@ public class TurnManager : MonoBehaviour
         ItemManager.Instance?.BeginTurn();
 
         if (currentUnit == null ||
-            currentUnit.health <= 0)
+            currentUnit.health <= 0 ||
+            !currentUnit.gameObject.activeInHierarchy)
         {
-            EndTurn();
+            RemoveUnit(currentUnit);
+            StartTurn();
             return;
         }
 
@@ -133,12 +147,13 @@ public class TurnManager : MonoBehaviour
                 unit.health <= 0)
                 continue;
 
-            int unitLayer = unit.gameObject.layer;
-            if (unitLayer == playerLayer)
+            // 프리팹/런타임 스폰 시 레이어가 바뀌어도 전투 종료가 틀어지지 않게
+            // 실제 유닛 타입을 우선하고, 레이어는 레거시 유닛의 보조 판정으로만 쓴다.
+            if (unit is PlayerUnit || unit.gameObject.layer == playerLayer)
             {
                 playerAlive = true;
             }
-            else if (unitLayer == enemyLayer)
+            else if (unit is Enemy || unit.gameObject.layer == enemyLayer)
             {
                 enemyAlive = true;
             }

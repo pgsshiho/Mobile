@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: LightMaintenance
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uACBD\uC815\uBE44"
-  icon: {fileID: 0}
+  skillNameLocalizationKey: skill.name.2980b8d349622154d99af9e8662924b6
+  icon: {fileID: 1335151287, guid: 11914e7c1a7fcfe4a87b8cf6576dce26, type: 3}
   description: "\uB2E8\uC77C \uC544\uAD70\uC758 \uC7A5\uBE44\uB97C \uC810\uAC80\uD558\uC5EC
     \uC18C\uD3ED \uC218\uB9AC\uD569\uB2C8\uB2E4. (3~4\uC5F4)"
+  descriptionLocalizationKey: skill.description.2980b8d349622154d99af9e8662924b6
   targetType: 5
+  maxTargetDistance: 2
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 0
   hitBonus: 0
   soundEffect: {fileID: 0}

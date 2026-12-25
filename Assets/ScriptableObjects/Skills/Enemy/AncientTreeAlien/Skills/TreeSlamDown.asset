@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 내려치기
+  m_Name: "\uB0B4\uB824\uCE58\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 내려치기
+  skillName: "\uB0B4\uB824\uCE58\uAE30"
+  skillNameLocalizationKey: skill.name.8bfcc5cfa5ec4c978a08afd4743272e9
   icon: {fileID: 0}
-  description: 내려치기s
+  description: "\uB0B4\uB824\uCE58\uAE30s"
+  descriptionLocalizationKey: skill.description.8bfcc5cfa5ec4c978a08afd4743272e9
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

@@ -223,7 +223,7 @@ public class Enemy :
             if (BattleManager.instance != null)
             {
                 BattleManager.instance.SKillname(
-                    LocalizationManager.GetLocalizedString(selectedSkill.skillName));
+                    selectedSkill.GetLocalizedName());
             }
             PlaySkillSound();
             OnSkillUsed(selectedSkill);

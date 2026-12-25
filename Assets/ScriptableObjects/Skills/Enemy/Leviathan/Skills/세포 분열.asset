@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 세포 분열
+  m_Name: "\uC138\uD3EC \uBD84\uC5F4"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 세포 분열
+  skillName: "\uC138\uD3EC \uBD84\uC5F4"
+  skillNameLocalizationKey: skill.name.c9c749915b1d42938f78e9eab0fbd327
   icon: {fileID: 0}
-  description: 세포 분열s
+  description: "\uC138\uD3EC \uBD84\uC5F4s"
+  descriptionLocalizationKey: skill.description.c9c749915b1d42938f78e9eab0fbd327
   targetType: 4
   maxTargetDistance: 4
   allowedUserColumns: 

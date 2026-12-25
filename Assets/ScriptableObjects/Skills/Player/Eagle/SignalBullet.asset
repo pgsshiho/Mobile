@@ -13,10 +13,15 @@ MonoBehaviour:
   m_Name: SignalBullet
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: "\uC2E0\uD638 \uD0C4\uD658"
-  icon: {fileID: 0}
+  skillNameLocalizationKey: skill.name.da4534137998f3c409cc72ccea62be4e
+  icon: {fileID: 21300000, guid: 843ae4a60accdd54497f9f2a16ebdc06, type: 3}
   description: "\uC801\uC758 \uD68C\uD53C\uC728\uACFC \uBC29\uC5B4\uB825\uC744 \uD134
     \uC885\uB8CC\uAE4C\uC9C0 \uBB34\uB825\uD654\uD569\uB2C8\uB2E4."
+  descriptionLocalizationKey: skill.description.da4534137998f3c409cc72ccea62be4e
   targetType: 0
+  maxTargetDistance: 2
+  allowedUserColumns: 
+  allowedTargetColumns: 
   power: 10
   hitBonus: 5
   soundEffect: {fileID: 0}

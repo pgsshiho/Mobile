@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 절대 포식
+  m_Name: "\uC808\uB300 \uD3EC\uC2DD"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 절대 포식
+  skillName: "\uC808\uB300 \uD3EC\uC2DD"
+  skillNameLocalizationKey: skill.name.d36153541b224429a7721cfc917b8add
   icon: {fileID: 0}
-  description: 절대 포식s
+  description: "\uC808\uB300 \uD3EC\uC2DDs"
+  descriptionLocalizationKey: skill.description.d36153541b224429a7721cfc917b8add
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 

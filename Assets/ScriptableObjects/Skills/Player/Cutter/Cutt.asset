@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Cutt
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
   skillName: Cut
+  skillNameLocalizationKey: skill.name.26b4e2fcfdf7b4f4daa3e7d2f6424ee6
   icon: {fileID: 21300000, guid: acd5cc8718fd9044586022fd3e513a41, type: 3}
   description: Cuts
+  descriptionLocalizationKey: skill.description.26b4e2fcfdf7b4f4daa3e7d2f6424ee6
   targetType: 0
   maxTargetDistance: 2
   allowedUserColumns: 0000000001000000

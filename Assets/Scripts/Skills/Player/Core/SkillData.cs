@@ -14,12 +14,21 @@ public enum TargetType
 [CreateAssetMenu(menuName = "Skill")]
 public class SkillData : ScriptableObject
 {
+    [Tooltip("스킬 이름의 기본 문구입니다. 로컬라이제이션 항목이 없을 때 표시됩니다.")]
     public string skillName;
+
+    [Tooltip("스킬 이름을 번역 테이블에서 찾기 위한 키입니다. 비어 있으면 skillName을 키로 사용합니다.")]
+    public string skillNameLocalizationKey;
 
     public Sprite icon;
 
     [TextArea]
+    [Tooltip("스킬 설명의 기본 문구입니다. 로컬라이제이션 항목이 없을 때 표시됩니다.")]
     public string description;
+
+    [Header("Localization")]
+    [Tooltip("스킬 설명을 번역 테이블에서 찾기 위한 키입니다. 비어 있으면 description을 키로 사용합니다.")]
+    public string descriptionLocalizationKey;
 
     public TargetType targetType;
 
@@ -86,5 +95,42 @@ public class SkillData : ScriptableObject
         }
 
         return false;
+    }
+
+    /// <summary>
+    /// 현재 선택된 언어에 맞는 스킬 설명을 반환합니다.
+    /// 아직 키가 등록되지 않은 기존 스킬은 description을 그대로 표시합니다.
+    /// </summary>
+    public string GetLocalizedDescription()
+    {
+        string key = string.IsNullOrWhiteSpace(descriptionLocalizationKey)
+            ? description
+            : descriptionLocalizationKey;
+
+        if (string.IsNullOrWhiteSpace(key))
+            return string.Empty;
+
+        string localized = LocalizationManager.GetLocalizedString(key);
+        return localized == key && !string.IsNullOrWhiteSpace(description)
+            ? description
+            : localized;
+    }
+
+    /// <summary>
+    /// 현재 선택된 언어에 맞는 스킬 이름을 반환합니다.
+    /// 번역 항목이 누락돼도 원래 skillName을 표시하므로 전투 UI가 비지 않습니다.
+    /// </summary>
+    public string GetLocalizedName()
+    {
+        string key = string.IsNullOrWhiteSpace(skillNameLocalizationKey)
+            ? skillName
+            : skillNameLocalizationKey;
+
+        if (string.IsNullOrWhiteSpace(key))
+            return string.Empty;
+
+        return LocalizationManager.TryGetLocalizedString(key, out string localized)
+            ? localized
+            : skillName;
     }
 }

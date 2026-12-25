@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 보호
+  m_Name: "\uBCF4\uD638"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 보호
+  skillName: "\uBCF4\uD638"
+  skillNameLocalizationKey: skill.name.4d518beca7d446d98c006f48b7a34f84
   icon: {fileID: 0}
-  description: 보호s
+  description: "\uBCF4\uD638s"
+  descriptionLocalizationKey: skill.description.4d518beca7d446d98c006f48b7a34f84
   targetType: 4
   maxTargetDistance: 4
   allowedUserColumns: 

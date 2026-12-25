@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 흙 뿌리기
+  m_Name: "\uD759 \uBFCC\uB9AC\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 흙 뿌리기
+  skillName: "\uD759 \uBFCC\uB9AC\uAE30"
+  skillNameLocalizationKey: skill.name.a968800db32c40d0827f998efd87292d
   icon: {fileID: 0}
-  description: 흙 뿌리기s
+  description: "\uD759 \uBFCC\uB9AC\uAE30s"
+  descriptionLocalizationKey: skill.description.a968800db32c40d0827f998efd87292d
   targetType: 0
   maxTargetDistance: 4
   allowedUserColumns: 

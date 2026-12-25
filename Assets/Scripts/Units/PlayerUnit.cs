@@ -193,7 +193,7 @@ public class PlayerUnit :
         }
         if (BattleManager.instance != null)
         {
-            BattleManager.instance.SKillname(LocalizationManager.GetLocalizedString(selectedSkill.skillName));
+            BattleManager.instance.SKillname(selectedSkill.GetLocalizedName());
         }
 
         switch (selectedSkill.targetType)

@@ -10,11 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4148de06aa3f6fc4fb8b87538ee7aabc, type: 3}
-  m_Name: 헤엄치기
+  m_Name: "\uD5E4\uC5C4\uCE58\uAE30"
   m_EditorClassIdentifier: Assembly-CSharp::SkillData
-  skillName: 헤엄치기
+  skillName: "\uD5E4\uC5C4\uCE58\uAE30"
+  skillNameLocalizationKey: skill.name.6c0f0612b4844936be5bf90e0ad77835
   icon: {fileID: 0}
-  description: 헤엄치기s
+  description: "\uD5E4\uC5C4\uCE58\uAE30s"
+  descriptionLocalizationKey: skill.description.6c0f0612b4844936be5bf90e0ad77835
   targetType: 3
   maxTargetDistance: 4
   allowedUserColumns: 
